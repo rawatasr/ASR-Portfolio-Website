@@ -1,0 +1,26 @@
+/* Tailwind without its reset, so the original design renders exactly as before. */
+@layer theme, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source('../');
+@import './site.css';
+@import './case-study.css';
+@import './loader.css';
+
+/* The site's colors and fonts as Tailwind names, for example text-blue or font-heading. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--bg-card);
+  --color-blue: var(--blue);
+  --color-purple: var(--purple);
+  --color-pink: var(--pink);
+  --font-heading: var(--ff-heading);
+  --font-body: var(--ff-body);
+}
+
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html, .port-grid { scroll-behavior: auto; }
+  .fi, .marquee-row .marquee-track { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

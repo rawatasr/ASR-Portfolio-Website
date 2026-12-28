@@ -1,0 +1,63 @@
+---
+title: "Learning+"
+summary: "Courses, live classes, assignments and certificates in one platform."
+type: "Web app"
+industry: "Education"
+year: 2026
+role: "UI/UX Designer"
+tools: ["Figma"]
+order: 8
+cover: "./cover.webp"
+coverAlt: "Learning+ instructor dashboard on a desktop monitor"
+overview: "Learning+ is an online learning platform. Students take courses, join live classes, submit assignments and earn certificates. Instructors create courses, teach live, review work and track their revenue."
+problem: "One platform had to work for three groups with very different jobs: students who learn, instructors who teach, and admins who run the business. The challenge was to show each group only what it needs."
+process:
+  text: "I started with user interviews, benchmarking and a map of pain points. Then I planned the components, designed the screens, and finished with a UI kit and documentation."
+  image: "./process.webp"
+  alt: "Learning+ design process"
+highlights:
+  - title: "Three dashboards, one design system"
+    text: "Students see course progress, instructors see upcoming classes and work to grade, and admins see revenue and users. The shared style keeps it feeling like one product."
+    image: "./highlight-1.webp"
+    alt: "Learning+ design showing: Three dashboards, one design system"
+  - title: "Live classes are hard to miss"
+    text: "When a class is live, a red banner with a Join button appears on the student dashboard. Students don't have to look for it in the schedule."
+    image: "./highlight-2.webp"
+    alt: "Learning+ design showing: Live classes are hard to miss"
+  - title: "Creating a course is split into steps"
+    text: "Instructors build a course one step at a time instead of filling in one long form."
+    image: "./highlight-3.webp"
+    alt: "Learning+ design showing: Creating a course is split into steps"
+screens:
+  - image: "./screen-1.webp"
+    alt: "Learning+ screen: Student dashboard"
+  - image: "./screen-2.webp"
+    alt: "Learning+ screen: Course page"
+  - image: "./screen-3.webp"
+    alt: "Learning+ screen: Calendar"
+  - image: "./screen-4.webp"
+    alt: "Learning+ screen: Chat"
+  - image: "./screen-5.webp"
+    alt: "Learning+ screen: Checkout with monthly and annual plans"
+  - image: "./screen-6.webp"
+    alt: "Learning+ screen: Instructor dashboard"
+  - image: "./screen-7.webp"
+    alt: "Learning+ screen: Create a course"
+  - image: "./screen-8.webp"
+    alt: "Learning+ screen: Admin dashboard"
+style:
+  fonts: ["Fjalla One for headings", "Inter for text"]
+  grid: "12-column grid"
+  colors:
+    - name: "Neon Green"
+      hex: "#00FF84"
+    - name: "Indigo Blue"
+      hex: "#3722D3"
+    - name: "Midnight Blue"
+      hex: "#002333"
+    - name: "Off-White Blue"
+      hex: "#F3F6FC"
+    - name: "Pure White"
+      hex: "#FFFFFF"
+behance: "https://www.behance.net/gallery/244172071/Learning-Smart-Online-Education-Platform"
+---

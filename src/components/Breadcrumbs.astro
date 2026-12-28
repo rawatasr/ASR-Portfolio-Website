@@ -1,0 +1,13 @@
+---
+import { url } from '../site';
+// Pages between Home and the current one have a path. The current page has none.
+interface Props { items: { label: string; path?: string }[] }
+const items: Props['items'] = [{ label: 'Home', path: '' }, ...Astro.props.items];
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol class="container">
+    {items.map(({ label, path }) => (
+      <li>{path === undefined ? <span aria-current="page">{label}</span> : <a href={url(path)}>{label}</a>}</li>
+    ))}
+  </ol>
+</nav>

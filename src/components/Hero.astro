@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/hero-portrait.webp';
+import instagram from '../assets/instagram.webp';
+import youtube from '../assets/youtube.webp';
+import memoji from '../assets/memoji.webp';
+import linkedin from '../assets/icons/linkedin.svg?url';
+import behance from '../assets/icons/behance.svg?url';
+import { site } from '../site';
+---
+<section class="hero" id="home">
+  <h1 class="hero-bg-name" id="heroBg">Arvind Rawat</h1>
+  <Image class="hero-portrait" src={portrait} alt="Portrait of Arvind Rawat" loading="eager" fetchpriority="high" />
+  <div class="hero-role">// UI/UX &amp; Graphic Designer</div>
+  <div class="hero-social">
+    <a class="pill-btn" href={site.linkedin} target="_blank" rel="noopener"><img src={linkedin} alt="" />LinkedIn</a>
+    <a class="pill-btn" href={site.behance} target="_blank" rel="noopener"><img src={behance} alt="" />Behance</a>
+  </div>
+  <div class="fi fi-ig"><Image src={instagram} alt="" loading="eager" /></div>
+  <div class="fi fi-yt"><Image src={youtube} alt="" loading="eager" /></div>
+  <div class="fi fi-mm"><Image src={memoji} alt="" loading="eager" /></div>
+</section>

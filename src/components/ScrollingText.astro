@@ -1,0 +1,21 @@
+---
+const words = [
+  ['MOBILE APPS', 'pink'], ['WEB APPS', 'blue'], ['WEBSITES', 'pink'],
+  ['UX DESIGN', 'purple'], ['BRANDING', 'blue'], ['SOCIAL MEDIA', 'purple'],
+];
+const second = [...words.slice(4), ...words.slice(0, 4)];
+// Each row holds its words twice so the loop has no gap.
+const rows = [['rtl', [...words, ...words]], ['ltr', [...second, ...second]]] as const;
+---
+<div class="marquee-section">
+  <ul class="sr-only">{words.map(([word]) => <li>{word}</li>)}</ul>
+  {rows.map(([direction, items]) => (
+    <div class={`marquee-row ${direction}`} aria-hidden="true">
+      <div class="marquee-track">
+        {items.map(([word, color]) => (
+          <div class="mi"><span class="ml">Works</span><span class={`mt ${color}`}>{word}</span></div>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>

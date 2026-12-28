@@ -1,0 +1,34 @@
+---
+// Project cards, newest first. With "slider" they sit in one row that scrolls sideways.
+// Otherwise they form a grid: two large cards first, then rows of three.
+import { getCollection } from 'astro:content';
+import ProjectImage from './ProjectImage.astro';
+import { url } from '../site';
+interface Props { slider?: boolean; limit?: number; heading?: 'h2' | 'h3' }
+const { slider = false, limit, heading: Heading = 'h3' } = Astro.props;
+const projects = (await getCollection('projects'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, limit);
+// If two cards are left for the last row, make them large too, so the row is full.
+const largeEnd = (projects.length - 2) % 3 === 2;
+const platform = { 'Mobile app': 'Mobile App', 'Web app': 'Web App', Website: 'Website' };
+const isLarge = (i: number) => i < 2 || (largeEnd && i >= projects.length - 2);
+---
+<ul class={slider ? 'port-grid reveal' : 'work-grid'}>
+  {projects.map(({ id, data }, i) => (
+    <li class:list={['port-card', !slider && { reveal: true, large: isLarge(i) }]}>
+      <a class="port-img" href={url(`work/${id}/`)} tabindex="-1" aria-hidden="true">
+        <ProjectImage project={id} file={data.cover} mobileFile="./cover-mobile.webp" alt="" />
+      </a>
+      <div class="port-foot">
+        <div>
+          <Heading class="port-name">{data.title}</Heading>
+          <div class="port-sub">Platform: {platform[data.type]}</div>
+        </div>
+        <a class="port-lnk" href={url(`work/${id}/`)} aria-label={`View Case Study: ${data.title}`}>
+          View Case Study<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+        </a>
+      </div>
+    </li>
+  ))}
+</ul>

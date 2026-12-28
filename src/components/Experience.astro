@@ -1,0 +1,57 @@
+---
+import TimelineCard from './TimelineCard.astro';
+const jobs = [
+  { dates: 'Feb 2021 – Jun 2021', company: 'Webtech Learning', role: 'Web & Graphic Design Training', text: 'Learned design fundamentals and the basics of HTML and CSS', tags: ['Design Basics', 'HTML & CSS'] },
+  { dates: 'Jun 2021 – Jan 2022', company: 'Blacklisted Agency', role: 'Graphic Designer', text: 'Drew vector illustrations and made social media posts in Illustrator', tags: ['Illustration', 'Social Media'] },
+  { dates: 'Feb 2022 – Mar 2024', company: 'Sntrix', role: 'UI/UX & Graphic Designer', text: 'Designed websites in Figma and Adobe tools, plus logos and social media graphics', tags: ['Websites', 'Branding'] },
+  { dates: 'Apr 2024 – Present', company: 'Sunfocus Solution', role: 'UI/UX & Graphic Designer', text: 'Design mobile and web apps, plus marketing and social media creatives', tags: ['Mobile Apps', 'Web Apps', 'Marketing'] },
+];
+---
+<section id="experience" class="exp-sec">
+  <div class="professional-journey">
+    <div class="header-section">
+      <div class="container">
+        <div class="reveal">
+          <div class="lbl">// EXPERIENCE</div>
+          <h2 class="stitle">Professional Journey</h2>
+          <div class="subtitle"><p>From design training in 2021 to designing mobile and web apps today.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-section">
+      <div class="container">
+        <div class="timeline-line-horizontal reveal"></div>
+        <div class="timeline-desktop">
+          {jobs.map((job, i) => {
+            const side = i % 2 ? 'top' : 'bottom';
+            return (
+              <div class="timeline-item reveal">
+                <div class={`timeline-container ${side}`}>
+                  {side === 'bottom' && <div class="vertical-divider top-divider"></div>}
+                  <TimelineCard job={job} />
+                  {side === 'top' && <div class="vertical-divider bottom-divider"></div>}
+                </div>
+                <div class={`timeline-date ${side}-date`}>{job.dates}</div>
+                <div class="timeline-dot"></div>
+              </div>
+            );
+          })}
+        </div>
+        <div class="timeline-mobile">
+          {jobs.map((job, i) => (
+            <div class:list={['mob-item reveal', { 'mob-item-last': i === jobs.length - 1 }]}>
+              <div class="mob-spine">
+                <div class="mob-dot mobile-dot"></div>
+                <div class="mob-vline"></div>
+              </div>
+              <div class="mob-body">
+                <div class="mobile-date">{job.dates}</div>
+                <TimelineCard job={job} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

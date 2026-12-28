@@ -1,0 +1,62 @@
+---
+title: "Recipes Roots"
+summary: "Speak a family recipe in your own language, and AI writes it down."
+type: "Mobile app"
+industry: "Food"
+year: 2026
+role: "UI/UX Designer"
+tools: ["Figma"]
+order: 10
+cover: "./cover.webp"
+coverAlt: "Three Recipes Roots phone screens on a dark green background"
+overview: "Recipes Roots is a recipe app for families who pass recipes down by word of mouth. People speak a recipe in their own language, and AI turns it into a written recipe they can keep and share."
+problem: "My user research showed that traditional recipes are often shared out loud and easily lost. People had the knowledge and the passion. What was missing was a way to turn spoken memories into recipes that last."
+process:
+  text: "I mapped the full app flow in Figma, then designed the screens around it."
+  image: "./process.webp"
+  alt: "The full Recipes Roots app flow in Figma"
+highlights:
+  - title: "Speak first, type later"
+    text: "The recording screen has one large button, with the words appearing above it. Someone who has never written a recipe down can simply talk."
+    image: "./highlight-1.webp"
+    alt: "Voice recording screen with a large pause button"
+  - title: "Every recipe gets the same clear layout"
+    text: "A spoken recipe becomes a photo, tags, servings and an ingredient list, so anyone can follow it."
+    image: "./highlight-2.webp"
+    alt: "Recipe page with tags, servings and ingredients"
+  - title: "Recipes stay connected to people"
+    text: "Profiles, followers and chat let people share recipes inside the app and see who each one came from."
+    image: "./highlight-3.webp"
+    alt: "Profile, followers and chat screens"
+screens:
+  - image: "./screen-1.webp"
+    alt: "Recipes Roots screen: Welcome and login"
+  - image: "./screen-2.webp"
+    alt: "Recipes Roots screen: Home with categories"
+  - image: "./screen-3.webp"
+    alt: "Recipes Roots screen: Voice recording"
+  - image: "./screen-4.webp"
+    alt: "Recipes Roots screen: Recipe page"
+  - image: "./screen-5.webp"
+    alt: "Recipes Roots screen: Choose a category"
+  - image: "./screen-6.webp"
+    alt: "Recipes Roots screen: My Recipes profile"
+  - image: "./screen-7.webp"
+    alt: "Recipes Roots screen: Followers"
+  - image: "./screen-8.webp"
+    alt: "Recipes Roots screen: Chat"
+style:
+  fonts: ["Fjalla One", "Work Sans"]
+  colors:
+    - name: "Deep Deep Teal"
+      hex: "#033D36"
+    - name: "Muted Gold"
+      hex: "#E5B668"
+    - name: "Anti-Flash White"
+      hex: "#F3F3F3"
+    - name: "Eerie Black"
+      hex: "#191919"
+    - name: "White"
+      hex: "#FFFFFF"
+behance: "https://www.behance.net/gallery/244161919/Recipes-Roots-AI-Powered-Voice-Recipe-App"
+---

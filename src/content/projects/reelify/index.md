@@ -1,0 +1,62 @@
+---
+title: "Reelify"
+summary: "Helps creators make short videos quickly, without complex editing."
+type: "Mobile app"
+industry: "Entertainment"
+year: 2026
+role: "UI/UX Designer"
+tools: ["Figma"]
+order: 1
+cover: "./cover.webp"
+coverAlt: "Two phones showing the Reelify logo and the video export screen"
+overview: "Reelify is a mobile app for making reels. Creators pick a template, add their photos, choose music and export a finished video."
+problem: "Video editing is often complex. Creators need a tool that is powerful and still easy to use, so they can go from an idea to a finished reel quickly."
+process:
+  text: "I mapped the full user flow in Figma, then designed the screens around it."
+  image: "./process.webp"
+  alt: "Reelify design process"
+highlights:
+  - title: "Start from a template, not a blank screen"
+    text: "The home screen groups templates by mood and occasion, such as Trends, Attitude and Anniversary, so there is always a place to begin."
+    image: "./highlight-1.webp"
+    alt: "Reelify design showing: Start from a template, not a blank screen"
+  - title: "Know what you need before you start"
+    text: "Each template shows its number of clips and its length, such as \"6 clips · 8s\". While picking photos, a counter shows how many are selected."
+    image: "./highlight-2.webp"
+    alt: "Reelify design showing: Know what you need before you start"
+  - title: "One step per screen"
+    text: "Choosing a template, picking photos, previewing and exporting are kept separate. A progress screen shows how far along the video is."
+    image: "./highlight-3.webp"
+    alt: "Reelify design showing: One step per screen"
+screens:
+  - image: "./screen-1.webp"
+    alt: "Reelify screen: Onboarding"
+  - image: "./screen-2.webp"
+    alt: "Reelify screen: Log in"
+  - image: "./screen-3.webp"
+    alt: "Reelify screen: Home with templates"
+  - image: "./screen-4.webp"
+    alt: "Reelify screen: Template details"
+  - image: "./screen-5.webp"
+    alt: "Reelify screen: Select photos"
+  - image: "./screen-6.webp"
+    alt: "Reelify screen: Creating the video"
+  - image: "./screen-7.webp"
+    alt: "Reelify screen: Preview"
+  - image: "./screen-8.webp"
+    alt: "Reelify screen: Music"
+style:
+  fonts: ["Inter"]
+  colors:
+    - name: "Bright Green"
+      hex: "#82F94C"
+    - name: "Lime Yellow"
+      hex: "#DEF84A"
+    - name: "Dark Gray"
+      hex: "#191919"
+    - name: "Black"
+      hex: "#090909"
+    - name: "White"
+      hex: "#FFFFFF"
+behance: "https://www.behance.net/gallery/244175333/Reelify-Smart-Reel-Making-App"
+---

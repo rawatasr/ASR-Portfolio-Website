@@ -1,0 +1,160 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Contact from '../../components/Contact.astro';
+import ProjectImage from '../../components/ProjectImage.astro';
+import SliderArrows from '../../components/SliderArrows.astro';
+import behance from '../../assets/icons/behance.svg?url';
+import { site, url } from '../../site';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { id, data } = project;
+const facts = [
+  ['Role', data.role],
+  ['Year', data.year],
+  ['Type', data.type],
+  ['Industry', data.industry],
+  ['Tools', data.tools.join(', ')],
+];
+const accents = ['var(--pink)', 'var(--blue)', 'var(--purple)'];
+const longestWord = Math.max(...data.title.split(' ').map((word) => word.length));
+
+// Like the home page intro: the first sentence is the headline, the rest is body text.
+const [lead, ...rest] = data.overview.split(/(?<=\.) (?=[A-Z])/);
+const startsWithName = lead.startsWith(data.title);
+---
+<Base title={`${data.title} case study | ${site.name}`} description={data.summary} breadcrumbs={[{ label: 'Work', path: 'work/' }, { label: data.title }]}>
+  <section class="case-hero" style={`--chars:${data.title.length};--word:${longestWord}`}>
+    <h1 class="case-title">{data.title}</h1>
+    <div class="case-hero-row">
+      {data.behance && (
+        <a class="pill-btn" href={data.behance} target="_blank" rel="noopener"><img src={behance} alt="" />View on Behance</a>
+      )}
+      <p class="case-summary">{data.summary}</p>
+    </div>
+    <div class="case-cover"><ProjectImage project={id} file={data.cover} alt={data.coverAlt} eager /></div>
+  </section>
+
+  <section class="case-facts" aria-label="Facts">
+    <dl class="container reveal">
+      {facts.map(([label, value]) => <div><dt class="ci-lbl">{label}</dt><dd class="ci-val">{value}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="intro-sec lazy-bg">
+    <div class="container reveal">
+      <h2 class="lbl intro-label">// Overview</h2>
+      <p class="intro-title">
+        {startsWithName ? <><span class="accent">{data.title}</span>{lead.slice(data.title.length)}</> : lead}
+      </p>
+      {rest.length > 0 && (
+        <div class="intro-bottom">
+          <div></div>
+          <div class="intro-bottom-right about-desc"><p>{rest.join(' ')}</p></div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {(data.problem || data.process) && (
+    <section class="case-sec">
+      <div class="container">
+        {data.problem && (
+          <div class="case-split reveal">
+            <h2 class="lbl">// Problem</h2>
+            <p class="case-text">{data.problem}</p>
+          </div>
+        )}
+        {data.process && (
+          <div class="case-split reveal">
+            <h2 class="lbl">// Process</h2>
+            <p class="case-text">{data.process.text}</p>
+            {data.process.image && (
+              <div class="case-picture"><ProjectImage project={id} file={data.process.image} alt={data.process.alt ?? ''} /></div>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  <section class="case-sec">
+    <div class="container">
+      <header class="case-head reveal">
+        <div class="lbl">// Highlights</div>
+        <h2 class="stitle">Design Decisions</h2>
+      </header>
+      {data.highlights.map((item, i) => (
+        <div class="case-highlight reveal" style={`--accent:${accents[i]}`}>
+          <div class="case-picture"><ProjectImage project={id} file={item.image} alt={item.alt} /></div>
+          <div><h3>{item.title}</h3><p>{item.text}</p></div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="case-sec" data-slider>
+    <div class="container">
+      <header class="case-head port-head reveal">
+        <div>
+          <div class="lbl">// Screens</div>
+          <h2 class="stitle">Final Screens</h2>
+        </div>
+        <SliderArrows />
+      </header>
+      <ul class="port-grid case-screens reveal" tabindex="0" aria-label={`${data.title} screens`}>
+        {data.screens.map((screen) => (
+          <li><ProjectImage project={id} file={screen.image} alt={screen.alt} tall={data.type === 'Mobile app'} /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {data.style && (
+    <section class="case-sec">
+      <div class="container case-split reveal">
+        <h2 class="lbl">// Visual style</h2>
+        <div>
+          <p class="case-fonts">{data.style.fonts.map((font) => <>{font}<br /></>)}</p>
+          {data.style.grid && <p class="case-text">{data.style.grid}</p>}
+          <ul class="case-colors">
+            {data.style.colors.map((color) => (
+              <li><span style={`background:${color.hex}`}></span>{color.name}<small>{color.hex}</small></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {data.result && (
+    <section class="case-sec">
+      <div class="container case-split reveal">
+        <h2 class="lbl">// Result</h2>
+        <p class="case-text">{data.result}</p>
+      </div>
+    </section>
+  )}
+
+  <section class="case-sec">
+    <a class="container case-next reveal" href={url(`work/${next.id}/`)}>
+      <div>
+        <div class="lbl">// Next project</div>
+        <h2 class="stitle">{next.data.title}</h2>
+        <p>{next.data.summary}</p>
+        <span class="port-lnk">View Case Study<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+      </div>
+      <div class="case-picture"><ProjectImage project={next.id} file={next.data.cover} alt="" /></div>
+    </a>
+  </section>
+
+  <Contact />
+</Base>

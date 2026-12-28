@@ -1,0 +1,35 @@
+---
+// Shows an image from a project's folder, or a labeled placeholder if the file isn't there yet.
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  project: string; file: string; alt: string;
+  mobileFile?: string; eager?: boolean; tall?: boolean;
+}
+const { project, file, alt, mobileFile, eager = false, tall = false } = Astro.props;
+
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/content/projects/*/*.{webp,png,jpg,jpeg,avif}',
+  { eager: true },
+);
+const clean = (name: string) => name.replace(/^\.\//, '');
+const find = (name: string) => files[`/src/content/projects/${project}/${clean(name)}`]?.default;
+const image = find(file);
+const mobile = mobileFile && find(mobileFile);
+const mobileSrc = mobile && (await getImage({ src: mobile })).src;
+const loading = eager ? 'eager' : 'lazy';
+---
+{!image && (
+  <div data-placeholder class:list={['case-placeholder', { tall }]}>
+    <p>{alt}</p>
+    <p><code>{clean(file)}</code></p>
+  </div>
+)}
+{image && mobileSrc && (
+  <picture>
+    <source media="(max-width: 768px)" srcset={mobileSrc} />
+    <Image src={image} alt={alt} loading={loading} />
+  </picture>
+)}
+{image && !mobileSrc && <Image src={image} alt={alt} loading={loading} />}

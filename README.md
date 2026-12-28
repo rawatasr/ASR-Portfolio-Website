@@ -1,15 +1,11 @@
 # ASR Portfolio Website
 
-A responsive UI/UX designer portfolio landing page built with HTML, CSS, and JavaScript.
+Portfolio of Arvind Rawat, UI/UX & Graphic Designer. Built with Astro, Tailwind CSS and GSAP, and hosted on GitHub Pages.
 
-## Files
+- `npm install`, once after downloading the project
+- `npm run dev` to preview the site
+- `npm run build` to check that it builds
 
-- `index.html` - page structure and content
-- `styles/` - layout, components, sections, variables, and responsive styling
-- `js/` - page interactions and scroll effects
-- `assets/` - images and media used by the portfolio
-- `.github/workflows/deploy-pages.yml` - GitHub Pages deployment workflow
+To add a case study, copy `src/content/project-template.md` to `src/content/projects/your-project/index.md` and put its images in the same folder.
 
-## Customize
-
-Update the bio, project descriptions, and social media links in `index.html` to match your real portfolio details.
+The plan is in `PLAN.md`. The previous site is in `old-site/` and is not published.

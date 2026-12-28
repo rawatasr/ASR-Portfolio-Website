@@ -1,0 +1,30 @@
+---
+import location from '../assets/icons/location.png';
+import year from '../assets/icons/year.png';
+import education from '../assets/icons/education.png';
+const tags = [[location, 'Chandigarh, India'], [year, '5+ Years Experience'], [education, 'BA Graduate']] as const;
+---
+<section id="about" class="intro-sec lazy-bg">
+  <div class="container">
+    <div class="reveal">
+      <div class="lbl intro-label">// INTRO</div>
+      <h2 class="intro-title">
+        I'm a Chandigarh-based <span class="accent">UI/UX &amp; Graphic Designer</span> with over 5 years of experience creating intuitive and impactful digital experiences.
+      </h2>
+      <div class="intro-bottom">
+        <div></div>
+        <div class="intro-bottom-right">
+          <div class="about-desc">
+            <p>I specialize in designing mobile applications, websites, and branding visuals that not only look great but also solve real user problems.</p>
+            <p>My journey started with graphic design, and over time I expanded into UI/UX design, combining creativity with user-centered thinking to deliver meaningful design solutions.</p>
+          </div>
+          <div class="chips">
+            {tags.map(([icon, text]) => (
+              <div class="chip"><img src={icon.src} alt="" loading="lazy" style="width:16px;height:16px;object-fit:contain" /> {text}</div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

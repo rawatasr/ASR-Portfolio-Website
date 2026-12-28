@@ -1,0 +1,15 @@
+---
+import back from '../assets/icons/back.svg?url';
+import backHover from '../assets/icons/back-hover.svg?url';
+import next from '../assets/icons/next.svg?url';
+import nextHover from '../assets/icons/next-hover.svg?url';
+const arrows = [['-1', 'Previous', back, backHover], ['1', 'Next', next, nextHover]];
+---
+<div class="port-nav">
+  {arrows.map(([dir, label, icon, hover]) => (
+    <button type="button" class="arr" data-dir={dir} aria-label={label}>
+      <img src={icon} alt="" class="icon-default" />
+      <img src={hover} alt="" class="icon-hover" />
+    </button>
+  ))}
+</div>

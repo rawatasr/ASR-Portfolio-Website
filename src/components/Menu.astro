@@ -1,0 +1,10 @@
+---
+import { site, url } from '../site';
+const items = [['About', 'about'], ['Experience', 'experience'], ['Work', 'work'], ['Contact', 'contact']];
+---
+<header class="site-menu">
+  <nav aria-label="Main">
+    <a class="logo" href={url()}>{site.name}</a>
+    <ul>{items.map(([label, id]) => <li><a href={url(`#${id}`)}>{label}</a></li>)}</ul>
+  </nav>
+</header>
