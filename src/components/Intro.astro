@@ -1,27 +1,26 @@
 ---
-import location from '../assets/icons/location.png';
-import year from '../assets/icons/year.png';
-import education from '../assets/icons/education.png';
-const tags = [[location, 'Chandigarh, India'], [year, '5+ Years Experience'], [education, 'BA Graduate']] as const;
+const skills = [
+  'UI/UX & Product Design', 'Website & Web App Development', 'Frontend Development',
+  'AI-Assisted Development', 'Branding & Visual Identity',
+];
 ---
 <section id="about" class="intro-sec lazy-bg">
   <div class="container">
     <div class="reveal">
-      <div class="lbl intro-label">// INTRO</div>
+      <div class="lbl intro-label">// WHO I AM</div>
       <h2 class="intro-title">
-        I'm a Chandigarh-based <span class="accent">UI/UX &amp; Graphic Designer</span> with over 5 years of experience creating intuitive and impactful digital experiences.
+        I'm a <span class="accent">UI/UX Designer &amp; Creative Developer</span> passionate about turning complex ideas into intuitive, visually engaging, and functional digital experiences.
       </h2>
       <div class="intro-bottom">
         <div></div>
         <div class="intro-bottom-right">
           <div class="about-desc">
-            <p>I specialize in designing mobile applications, websites, and branding visuals that not only look great but also solve real user problems.</p>
-            <p>My journey started with graphic design, and over time I expanded into UI/UX design, combining creativity with user-centered thinking to deliver meaningful design solutions.</p>
+            <p>I combine design thinking, creative problem-solving, and modern web development to take projects from the first sketch to a fully functional product.</p>
+            <p>From crafting user-friendly interfaces and interactive prototypes to developing responsive websites and web applications, I enjoy working across the entire digital product journey.</p>
+            <p>I believe great design shouldn't just look good — it should work beautifully.</p>
           </div>
           <div class="chips">
-            {tags.map(([icon, text]) => (
-              <div class="chip"><img src={icon.src} alt="" loading="lazy" style="width:16px;height:16px;object-fit:contain" /> {text}</div>
-            ))}
+            {skills.map((skill) => <div class="chip">{skill}</div>)}
           </div>
         </div>
       </div>

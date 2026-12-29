@@ -10,11 +10,11 @@ const count = 5;
     <div class="port-head reveal">
       <div>
         <div class="lbl">// PORTFOLIO</div>
-        <h2 class="stitle">Apps, Dashboards<br />and Websites.</h2>
+        <h2 class="stitle">Precision in Craft,<br />Depth in Execution.</h2>
       </div>
       <a class="pill-dark view-all" href={url('work/')}>View All Case Studies</a>
     </div>
-    <ProjectGrid slider limit={count} />
+    <ProjectGrid limit={count} />
     <div class="port-pagination" aria-hidden="true">
       {Array.from({ length: count }, (_, i) => <div class:list={['port-dot', { active: i === 0 }]}></div>)}
     </div>

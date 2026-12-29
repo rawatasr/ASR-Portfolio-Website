@@ -1,50 +1,30 @@
 ---
 title: "EliteX"
-summary: "Structured training programs with detailed daily workouts."
+tagline: "Know what today’s workout is, and see the work adding up."
 type: "Mobile app"
 industry: "Fitness"
 year: 2026
 role: "UI/UX Designer"
 tools: ["Figma"]
 order: 6
-cover: "./cover.webp"
 coverAlt: "Two phones showing the EliteX logo and a training program at 65% complete"
-overview: "EliteX is a fitness app for iOS and Android, made for people who train seriously. It gives them structured programs with guided daily workouts, challenges and tools to measure progress."
-problem: "People who train seriously need more than a list of exercises. They need a plan to follow, and a way to see that it is working."
-process:
-  text: "I mapped the full app flow in Figma, then designed the screens around it."
-  image: "./process.webp"
-  alt: "EliteX design process"
-highlights:
-  - title: "Today's workout is the first thing you see"
-    text: "The home screen shows the current program, the week and day, how much is complete, and a View Workout button."
-    image: "./highlight-1.webp"
-    alt: "EliteX design showing: Today's workout is the first thing you see"
-  - title: "Progress you can measure"
-    text: "BMI, weight and body measurements each get a simple visual, so changes are easy to spot."
-    image: "./highlight-2.webp"
-    alt: "EliteX design showing: Progress you can measure"
-  - title: "Reasons to come back"
-    text: "Challenges have daily check-ins, and badges reward streaks and personal bests."
-    image: "./highlight-3.webp"
-    alt: "EliteX design showing: Reasons to come back"
-screens:
-  - image: "./screen-1.webp"
-    alt: "EliteX screen: Login"
-  - image: "./screen-2.webp"
-    alt: "EliteX screen: Create profile"
-  - image: "./screen-3.webp"
-    alt: "EliteX screen: Home"
-  - image: "./screen-4.webp"
-    alt: "EliteX screen: All workouts"
-  - image: "./screen-5.webp"
-    alt: "EliteX screen: Program details"
-  - image: "./screen-6.webp"
-    alt: "EliteX screen: Progress status"
-  - image: "./screen-7.webp"
-    alt: "EliteX screen: Body measurements"
-  - image: "./screen-8.webp"
-    alt: "EliteX screen: Achievements"
+coverColor: "#E3E3E3"
+intro: "EliteX is a fitness app for iOS and Android. It gives people structured training programmes, guided daily workouts, challenges and tools to track their progress."
+problem: "A list of exercises is not always enough for someone following a serious training plan. They also need to know what to do today and have a clear way to review their progress over time."
+goal: "Make the current workout the easiest action to find, present body and training measurements clearly and give users ways to recognise consistency."
+process: "I mapped the full app flow in Figma and designed the screens around the main journey, from creating a profile and choosing a programme to completing workouts and reviewing progress."
+features:
+  - title: "Make today’s workout the first thing users see."
+    text: "The home screen shows the current programme, week and day, completion progress and a View Workout button. The next action is visible without making users dig through the programme."
+  - title: "Give progress a clear visual form."
+    text: "BMI, weight and body measurements each have their own simple visual presentation. This makes the information easier to scan and compare rather than leaving it as a wall of numbers."
+  - title: "A reason to keep showing up."
+    text: "Challenges include daily check-ins, while badges recognise streaks and personal bests. These features add small milestones alongside the main training plan."
+images:
+  - "Login, create profile, and the home screen with today’s workout"
+  - "Progress status and body measurements screens"
+  - "Achievements screen with badges"
+  - "All workouts, and the details of a programme"
 style:
   fonts: ["Open Sans"]
   colors:
@@ -54,5 +34,6 @@ style:
       hex: "#22C55E"
     - name: "White"
       hex: "#FFFFFF"
+note: "A progress screen should feel more like a training log than a detective board full of clues."
 behance: "https://www.behance.net/gallery/244173137/EliteX-Premium-Fitness-Training-App"
 ---

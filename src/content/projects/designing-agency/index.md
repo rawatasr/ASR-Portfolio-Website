@@ -1,44 +1,32 @@
 ---
 title: "Designing Agency"
-summary: "A dark, high-contrast website for a creative agency."
+tagline: "A creative agency website with a little design-tool energy."
 type: "Website"
 industry: "Design and marketing"
 year: 2023
-role: "UI/UX Designer and Copywriter"
+role: "UI/UX Designer"
 tools: ["Photoshop", "Figma"]
 order: 11
-cover: "./cover.webp"
 coverAlt: "Designing Agency home page on a tablet, with an orange accent on black"
-overview: "This is a home page for a creative agency that offers graphic design, web design, branding and social marketing. It shows the agency's work first, then its services, process and clients."
-problem: "An agency's own website is the first sample of its work. The page had to show style and still explain the services clearly."
-highlights:
-  - title: "The hero looks like a design tool"
-    text: "The headline sits inside a Figma-style window, so visitors see what the agency does before they read a word."
-    image: "./highlight-1.webp"
-    alt: "Designing Agency design showing: The hero looks like a design tool"
-  - title: "One accent color leads the eye"
-    text: "Orange on near-black marks the key words, the active service and the contact section."
-    image: "./highlight-2.webp"
-    alt: "Designing Agency design showing: One accent color leads the eye"
-  - title: "The page ends with one big question"
-    text: "A full orange section asks \"Need marketers for your business? Contact us\", so the next step is hard to miss."
-    image: "./highlight-3.webp"
-    alt: "Designing Agency design showing: The page ends with one big question"
-screens:
-  - image: "./screen-1.webp"
-    alt: "Designing Agency screen: Hero"
-  - image: "./screen-2.webp"
-    alt: "Designing Agency screen: Featured projects"
-  - image: "./screen-3.webp"
-    alt: "Designing Agency screen: Services"
-  - image: "./screen-4.webp"
-    alt: "Designing Agency screen: Process"
-  - image: "./screen-5.webp"
-    alt: "Designing Agency screen: Client review"
-  - image: "./screen-6.webp"
-    alt: "Designing Agency screen: Contact and footer"
+coverColor: "#111111"
+intro: "This website concept is for a creative agency offering graphic design, web design, branding and social marketing. It introduces the agency’s work, services, process and client feedback."
+problem: "An agency’s website is also a sample of its creative work. It needs a distinctive visual point of view, but visitors should still be able to understand the services and find a way to make contact."
+goal: "Create a strong opening, give featured projects a clear place, organise the service information and finish with a direct contact prompt."
+process: "The home page moves from the hero into featured projects, services, process, client feedback and contact. The visual direction stays consistent so the page feels connected from beginning to end."
+features:
+  - title: "Frame the hero like a creative workspace."
+    text: "The main headline sits inside a Figma-style window. The reference connects the opening to the agency’s creative and digital work, giving the first screen a recognisable visual hook."
+  - title: "Let one accent colour do the heavy lifting."
+    text: "Orange is used against a near-black background to highlight key words, active service information and the contact section. Keeping the accent consistent gives the page a clear visual thread."
+  - title: "Finish with a direct invitation."
+    text: "The closing orange section asks, “Need marketers for your business? Contact us.” It gives the page a clear final action rather than ending on another block of general information."
+images:
+  - "Website hero with the headline inside a Figma-style window"
+  - "Featured projects and services with orange accents"
+  - "Orange contact section and footer"
+  - "Process and client review sections"
 style:
-  fonts: ["Familjen Grotesk for headings", "Product Sans for text"]
+  fonts: ["Familjen Grotesk for headings", "Product Sans for body text"]
   colors:
     - name: "Orange"
       hex: "#FF4900"
@@ -48,5 +36,6 @@ style:
       hex: "#252525"
     - name: "White"
       hex: "#FFFFFF"
+note: "A Figma-style window is a nice nod to the creative process — without making the whole site look like a screenshot of Figma."
 behance: "https://www.behance.net/gallery/186684903/Designing-Agency"
 ---

@@ -1,50 +1,31 @@
 ---
 title: "NexBlock"
-summary: "Blocks distracting apps to protect privacy and build better screen habits."
+tagline: "A little more control over the apps competing for your attention."
 type: "Mobile app"
+platform: "iOS App"
 industry: "Digital wellbeing"
 year: 2026
 role: "UI/UX Designer"
 tools: ["Figma"]
 order: 2
-cover: "./cover.webp"
 coverAlt: "Two phones showing NexBlock schedules in dark mode and Instant Block in light mode"
-overview: "NexBlock is an iOS app that locks or hides the apps you choose, right away or on a schedule. It is for parents, professionals and anyone who wants fewer distractions."
-problem: "Distracting apps are always one tap away, and a block that is easy to switch off doesn't help for long. People need control over their screen time that holds when it matters."
-process:
-  text: "I started with user research into what parents, professionals and individuals need to stay focused. Then I designed the app in light and dark mode."
-  image: "./process.webp"
-  alt: "NexBlock design process"
-highlights:
-  - title: "Block now, or block on a schedule"
-    text: "Instant Block sits at the top of the home screen with a timer and a Start button. Schedules can follow time, location or usage."
-    image: "./highlight-1.webp"
-    alt: "NexBlock design showing: Block now, or block on a schedule"
-  - title: "Schedules come ready-made"
-    text: "Templates such as Office Time and App Limit give people a starting point, so they don't have to set everything up themselves."
-    image: "./highlight-2.webp"
-    alt: "NexBlock design showing: Schedules come ready-made"
-  - title: "Strict Mode closes the loopholes"
-    text: "While it is on, blocks can't be edited, paused or deleted. People can also stop apps being removed, new apps being installed and the device time being changed."
-    image: "./highlight-3.webp"
-    alt: "NexBlock design showing: Strict Mode closes the loopholes"
-screens:
-  - image: "./screen-1.webp"
-    alt: "NexBlock screen: Splash"
-  - image: "./screen-2.webp"
-    alt: "NexBlock screen: Home with Instant Block"
-  - image: "./screen-3.webp"
-    alt: "NexBlock screen: Schedules and templates"
-  - image: "./screen-4.webp"
-    alt: "NexBlock screen: App usage"
-  - image: "./screen-5.webp"
-    alt: "NexBlock screen: Strict Mode introduction"
-  - image: "./screen-6.webp"
-    alt: "NexBlock screen: Strict Mode timer"
-  - image: "./screen-7.webp"
-    alt: "NexBlock screen: Strict Mode options"
-  - image: "./screen-8.webp"
-    alt: "NexBlock screen: Hidden apps"
+coverColor: "#E6E4FE"
+intro: "NexBlock is an iOS app concept that lets people lock or hide selected apps immediately or on a schedule. It is designed for parents, professionals and anyone looking to reduce distractions."
+problem: "Distracting apps are always close by, and a block that can be switched off too easily may not help someone stick to a plan. Users need flexible controls for everyday routines and a stronger option when they want fewer interruptions."
+goal: "Make app blocking easy to set up, offer useful schedule options and make the stricter controls clear before people turn them on."
+process: "I explored the needs of parents, professionals and individuals who want to stay focused, then designed the app in both light and dark modes."
+features:
+  - title: "Block now, or plan it ahead."
+    text: "Instant Block sits near the top of the home screen with a timer and Start button. For recurring routines, schedules can be based on time, location or usage. The two routes cover both quick decisions and planned focus time."
+  - title: "Give people a head start with templates."
+    text: "Templates such as Office Time and App Limit offer ready-made schedule starting points. Users can choose one and adjust it rather than building every rule from scratch."
+  - title: "Strict Mode means business."
+    text: "While Strict Mode is active, blocks cannot be edited, paused or deleted. Additional options can prevent apps from being removed, new apps from being installed or device time from being changed. It is the stronger commitment setting, so the interface needs to make its behaviour clear."
+images:
+  - "Splash screen, and the home screen with Instant Block"
+  - "Schedules and templates such as Office Time and App Limit"
+  - "Strict Mode introduction, timer and options"
+  - "App usage and hidden apps screens"
 style:
   fonts: ["Poppins"]
   colors:
@@ -60,5 +41,6 @@ style:
       hex: "#EDEDED"
     - name: "White"
       hex: "#FFFFFF"
+note: "Strict Mode is basically the “I’m serious this time” button — so its rules should never be a surprise."
 behance: "https://www.behance.net/gallery/244174675/NexBlock-Digital-Wellbeing-Privacy-App"
 ---

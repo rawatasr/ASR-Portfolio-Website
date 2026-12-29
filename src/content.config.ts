@@ -2,40 +2,42 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// Image fields are file names inside the project's own folder, such as "./screen-1.webp".
-// If the file isn't there yet, the page shows a labeled placeholder (see ProjectImage.astro).
-const picture = { image: z.string(), alt: z.string() };
+const hex = z.string().regex(/^#[0-9A-Fa-f]{6}$/);
 
 const projects = defineCollection({
   loader: glob({ pattern: '*/index.md', base: './src/content/projects' }),
   schema: z.object({
     // Always
     title: z.string(),
-    summary: z.string(),
-    type: z.enum(['Mobile app', 'Web app', 'Website']),
+    tagline: z.string(), // One line under the title
+    type: z.enum(['Mobile app', 'Web app', 'Website']), // For the filter and the cards
     industry: z.string(),
     year: z.number().int(),
     role: z.string(),
     tools: z.array(z.string()).min(1),
     order: z.number().int(),
-    cover: z.string(),
-    coverAlt: z.string(),
-    overview: z.string(),
-    highlights: z.array(z.object({ title: z.string(), text: z.string(), ...picture })).min(1).max(3),
-    screens: z.array(z.object(picture)).min(4).max(8),
+    coverAlt: z.string(), // The cover itself is cover.webp, and cover-mobile.webp for phones.
+    // One of these. A cover with a plain background sits in a wide panel of that color. A cover with a picture
+    // behind the device fills the panel, and coverFocus says which part stays visible: 0 is the top, 100 the bottom.
+    coverColor: hex.optional(),
+    coverFocus: z.number().min(0).max(100).optional(),
+    intro: z.string(),
+    problem: z.string(),
+    goal: z.string(),
+    features: z.array(z.object({ title: z.string(), text: z.string() })).length(3),
+    // What the pictures 01, 02, 03 and 04 show, in this order. Picture 2 is the file 02.png (or .jpg, .webp)
+    // in the project's own folder. While it is missing, `npm run dev` shows its number (see ImageSlot.astro).
+    images: z.array(z.string()).length(4),
+    style: z.object({
+      fonts: z.array(z.string()).min(1),
+      grid: z.string().optional(),
+      colors: z.array(z.object({ name: z.string(), hex })).min(1), // The main color first
+    }),
     // Optional
-    problem: z.string().optional(),
-    process: z
-      .object({ text: z.string(), image: z.string().optional(), alt: z.string().optional() })
-      .optional(),
-    style: z
-      .object({
-        fonts: z.array(z.string()),
-        grid: z.string().optional(),
-        colors: z.array(z.object({ name: z.string(), hex: z.string().regex(/^#[0-9A-Fa-f]{6}$/) })),
-      })
-      .optional(),
+    platform: z.string().optional(), // Shown on the case study instead of the type, such as "iOS App"
+    process: z.string().optional(),
     result: z.string().optional(),
+    note: z.string().optional(), // A personal line at the end
     behance: z.url().optional(),
   }),
 });

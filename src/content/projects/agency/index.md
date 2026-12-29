@@ -1,44 +1,32 @@
 ---
 title: "Agency"
-summary: "A bold website theme for a digital marketing agency."
+tagline: "A bold first impression for a digital marketing agency."
 type: "Website"
 industry: "Marketing"
 year: 2023
-role: "UI/UX Designer and Copywriter"
+role: "UI/UX Designer"
 tools: ["Figma"]
 order: 13
-cover: "./cover.webp"
 coverAlt: "Agency home page on a desktop monitor, with a bold pink and blue headline"
-overview: "The task was to create a premium website theme for a marketing agency. The page introduces the agency, its services and its clients, and leads visitors to get in touch."
-problem: "A marketing agency has to stand out from its competitors. The site needed to be memorable from the first screen."
-highlights:
-  - title: "The headline is the hero"
-    text: "\"The only marketing team you'll ever need!\" fills the first screen in a tall, narrow font, with social media icons around it. Visitors know at once what the agency does."
-    image: "./highlight-1.webp"
-    alt: "Agency design showing: The headline is the hero"
-  - title: "Color points to what matters"
-    text: "On a dark page, blue, pink and purple pick out the key words and the featured service."
-    image: "./highlight-2.webp"
-    alt: "Agency design showing: Color points to what matters"
-  - title: "Contact is always close"
-    text: "There is a button in the menu, another after the introduction, and a full \"Ready to work with us?\" section at the end."
-    image: "./highlight-3.webp"
-    alt: "Agency design showing: Contact is always close"
-screens:
-  - image: "./screen-1.webp"
-    alt: "Agency screen: Hero"
-  - image: "./screen-2.webp"
-    alt: "Agency screen: About with video"
-  - image: "./screen-3.webp"
-    alt: "Agency screen: Services"
-  - image: "./screen-4.webp"
-    alt: "Agency screen: Clients"
-  - image: "./screen-5.webp"
-    alt: "Agency screen: Blog"
-  - image: "./screen-6.webp"
-    alt: "Agency screen: Contact and footer"
+coverFocus: 20
+intro: "This website concept presents a digital marketing agency, its services and its work. The page is designed to introduce the agency and make it easy for visitors to get in touch."
+problem: "An agency website has to show personality while quickly explaining what the team offers. If the visual style takes over completely, visitors may remember the headline but miss the services or contact route."
+goal: "Create a memorable hero, use colour to guide attention through the page and keep contact actions easy to find."
+process: "The page is arranged around a simple visitor journey: hero, about section, services, clients, blog and contact. The design uses a consistent visual language to connect those sections."
+features:
+  - title: "Let the headline own the first screen."
+    text: "“The only marketing team you’ll ever need!” is set in a tall, condensed typeface and supported by social icons. It gives the page an energetic opening and makes the agency’s positioning clear."
+  - title: "Use colour as a guide, not decoration."
+    text: "Blue, pink and purple highlight selected words and featured content against the dark background. The accents help create rhythm while keeping the overall page recognisable."
+  - title: "Keep the contact route close."
+    text: "Contact actions appear in the menu, after the introduction and again in a dedicated closing section. Visitors can take the next step without having to search for it."
+images:
+  - "Website hero with the headline"
+  - "Services with blue, pink and purple accents, and the About section with video"
+  - "Contact section and footer"
+  - "Clients and blog sections"
 style:
-  fonts: ["Thunder for headings", "Neue Haas Grotesk for text"]
+  fonts: ["Thunder for headings", "Neue Haas Grotesk for body text"]
   colors:
     - name: "Blue"
       hex: "#2FA9DE"
@@ -48,5 +36,6 @@ style:
       hex: "#7B6CEB"
     - name: "White"
       hex: "#FFFFFF"
+note: "The hero gets its superhero entrance. The rest of the page still has to explain the mission."
 behance: "https://www.behance.net/gallery/182919533/agency-Digital-Marketing-Website"
 ---

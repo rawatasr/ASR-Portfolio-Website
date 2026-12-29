@@ -1,0 +1,15 @@
+---
+// A chapter of a case study: a wide picture, then its large number with the text beside it.
+// The number stays in view while the text scrolls past it.
+import ImageSlot from './ImageSlot.astro';
+interface Props { project: string; number: number; alt: string; color?: string }
+const { project, number, alt, color } = Astro.props;
+---
+<section class="case-chapter wrap">
+  <ImageSlot project={project} image={number} alt={alt} color={color} />
+  <div class="case-text">
+    <p class="case-number" aria-hidden="true">{String(number).padStart(2, '0')}</p>
+    <div><slot /></div>
+  </div>
+  <slot name="wide" />
+</section>

@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Stage from '../components/Stage.astro';
 import { site } from '../site';
 
 interface Props { title?: string; description?: string; breadcrumbs?: { label: string; path?: string }[] }
@@ -28,8 +28,7 @@ const favicon = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`;
   </head>
   <body>
     <slot name="loader" />
-    {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
-    <main><slot /></main>
+    <Stage breadcrumbs={breadcrumbs}><slot /></Stage>
     <script>
       import '../scripts/site.js';
     </script>

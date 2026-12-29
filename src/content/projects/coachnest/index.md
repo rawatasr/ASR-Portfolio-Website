@@ -1,46 +1,29 @@
 ---
 title: "CoachNest"
-summary: "Schedules, messages and progress for coaches, students and parents in one app."
+tagline: "Keep coaches, students and parents in the loop without the message chaos."
 type: "Mobile app"
 industry: "Education"
 year: 2026
-role: "UI/UX Designer and Copywriter"
+role: "UI/UX Designer"
 tools: ["Figma"]
 order: 5
-cover: "./cover.webp"
 coverAlt: "Phone with the CoachNest logo in front of chat, welcome and schedule screens"
-overview: "CoachNest is a mobile app for clubs, schools and coaching classes. Coaches, students and parents use it to follow schedules, message each other, share photos and track progress."
-problem: "A club or class runs on schedules, messages, photos, payments and progress notes. The challenge was to bring them together for coaches, students and parents without crowding the app."
-highlights:
-  - title: "The schedule comes first"
-    text: "The home screen opens with upcoming sessions, then recent messages and new photos, so people see what needs attention straight away."
-    image: "./highlight-1.webp"
-    alt: "CoachNest design showing: The schedule comes first"
-  - title: "One account, many clubs"
-    text: "People can belong to several clubs with a different role in each, such as coach in one and parent in another. One screen switches between them."
-    image: "./highlight-2.webp"
-    alt: "CoachNest design showing: One account, many clubs"
-  - title: "Progress is easy to see"
-    text: "Profiles show attendance by month. Goals have a due date, a status and a \"Mark as complete\" button."
-    image: "./highlight-3.webp"
-    alt: "CoachNest design showing: Progress is easy to see"
-screens:
-  - image: "./screen-1.webp"
-    alt: "CoachNest screen: Welcome"
-  - image: "./screen-2.webp"
-    alt: "CoachNest screen: Create an account"
-  - image: "./screen-3.webp"
-    alt: "CoachNest screen: Home in light and dark mode"
-  - image: "./screen-4.webp"
-    alt: "CoachNest screen: Switch profiles"
-  - image: "./screen-5.webp"
-    alt: "CoachNest screen: Attendance"
-  - image: "./screen-6.webp"
-    alt: "CoachNest screen: Goal details"
-  - image: "./screen-7.webp"
-    alt: "CoachNest screen: Group chat"
-  - image: "./screen-8.webp"
-    alt: "CoachNest screen: Memories"
+coverFocus: 6
+intro: "CoachNest is a mobile app concept for learning groups, clubs and coaching environments. It brings schedules, messages, photos and progress updates into one place for coaches, students and parents."
+problem: "A class or club can generate a lot of small updates: schedule changes, messages, photos, attendance and goals. When those details are scattered, it becomes harder for everyone to stay on the same page."
+goal: "Put the most useful updates near the home screen, support people who belong to more than one group and make progress easy to check."
+features:
+  - title: "Put today’s important updates first."
+    text: "The home screen leads with upcoming sessions, followed by recent messages and new photos. That order helps users check what is happening next before browsing older updates."
+  - title: "One account, different roles."
+    text: "A person may belong to multiple clubs and have a different role in each — for example, a coach in one and a parent in another. The profile switcher lets them move between those contexts without needing separate accounts."
+  - title: "Make progress easy to check."
+    text: "Attendance is shown by month, while goals include a due date, status and a “Mark as complete” action. These details give coaches, students and parents a shared view of progress."
+images:
+  - "Welcome, create account, and the home screen in light and dark mode"
+  - "Profile switcher with a different role in each club"
+  - "Attendance by month, and the details of a goal"
+  - "Group chat and Memories screens"
 style:
   fonts: ["Nunito Sans"]
   colors:
@@ -56,5 +39,6 @@ style:
       hex: "#232323"
     - name: "White"
       hex: "#FFFFFF"
+note: "A bit like the team group chat before the big match — except the key update is that practice moved to 5 PM."
 behance: "https://www.behance.net/gallery/244173503/CoachNest-Where-Learning-Takes-Shape"
 ---

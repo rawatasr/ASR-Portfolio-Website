@@ -3,7 +3,9 @@
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities) source('../');
 @import './site.css';
-@import './case-study.css';
+@import './stage.css';
+@import './card.css';
+@import './portfolio.css';
 @import './loader.css';
 
 /* The site's colors and fonts as Tailwind names, for example text-blue or font-heading. */
@@ -18,6 +20,13 @@
 }
 
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* The hero job title is longer than the original one. It stays on two lines, and on phones it is as
+   large as fits between the Instagram icon and the memoji. */
+.hero-role { max-width: none; white-space: nowrap; }
+@media (max-width: 767px) {
+  .hero-role { left: auto; right: 82px; font-size: min(32px, (100vw - 182px) / 8.8); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html, .port-grid { scroll-behavior: auto; }

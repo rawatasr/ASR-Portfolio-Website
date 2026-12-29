@@ -1,0 +1,10 @@
+---
+// One idea of a case study: a label, a large title that says it all, and a short text.
+interface Props { label: string; title: string; text: string }
+const { label, title, text } = Astro.props;
+---
+<div class="case-feature reveal">
+  <p class="lbl">// {label.toUpperCase()}</p>
+  <h2>{title}</h2>
+  <p>{text}</p>
+</div>

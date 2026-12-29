@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Contact from '../../components/Contact.astro';
-import ProjectGrid from '../../components/ProjectGrid.astro';
+import WorkList from '../../components/WorkList.astro';
+import '../../styles/work.css';
 import { site } from '../../site';
 ---
 <Base
@@ -9,14 +9,5 @@ import { site } from '../../site';
   description="All case studies by Arvind Rawat: mobile apps, web apps and websites."
   breadcrumbs={[{ label: 'Work' }]}
 >
-  <section class="case-sec work-page">
-    <div class="container">
-      <header class="case-head">
-        <div class="lbl">// WORK</div>
-        <h1 class="stitle">All Case Studies</h1>
-      </header>
-      <ProjectGrid heading="h2" />
-    </div>
-  </section>
-  <Contact />
+  <WorkList />
 </Base>

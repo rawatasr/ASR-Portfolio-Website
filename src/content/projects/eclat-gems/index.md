@@ -1,44 +1,32 @@
 ---
 title: "Éclat Gems"
-summary: "An online jewelry store led by large photos and the brand's story."
+tagline: "A quieter kind of luxury, with the jewellery doing the talking."
 type: "Website"
-industry: "Jewelry"
+industry: "Jewellery and e-commerce"
 year: 2023
-role: "UI/UX Designer and Copywriter"
+role: "UI/UX Designer"
 tools: ["Figma"]
 order: 12
-cover: "./cover.webp"
 coverAlt: "Éclat Gems home page on a tablet, with jewelry photos on dark green"
-overview: "Éclat Gems is an online store for fine jewelry. The site tells the brand's story, shows new collections and lets people shop. It is planned for desktop, tablet and mobile."
-problem: "The site had to feel as refined as the jewelry, and still be an easy place to browse and buy."
-highlights:
-  - title: "Photos do the selling"
-    text: "Large close-ups lead every section, and the text stays short."
-    image: "./highlight-1.webp"
-    alt: "Éclat Gems design showing: Photos do the selling"
-  - title: "The story comes before the shop"
-    text: "The home page moves from the brand line to Our Story, then to New Collections and New Arrival. Visitors get to know the brand before they see a price."
-    image: "./highlight-2.webp"
-    alt: "Éclat Gems design showing: The story comes before the shop"
-  - title: "Color and type set the mood"
-    text: "Deep green, warm cream and a decorative serif give the site a quiet, luxurious feel."
-    image: "./highlight-3.webp"
-    alt: "Éclat Gems design showing: Color and type set the mood"
-screens:
-  - image: "./screen-1.webp"
-    alt: "Éclat Gems screen: Home page"
-  - image: "./screen-2.webp"
-    alt: "Éclat Gems screen: Our Story"
-  - image: "./screen-3.webp"
-    alt: "Éclat Gems screen: New Collections"
-  - image: "./screen-4.webp"
-    alt: "Éclat Gems screen: New Arrival slider"
-  - image: "./screen-5.webp"
-    alt: "Éclat Gems screen: Our Experts Process"
-  - image: "./screen-6.webp"
-    alt: "Éclat Gems screen: Footer with newsletter"
+coverColor: "#1E3330"
+intro: "Éclat Gems is a fine-jewellery e-commerce website concept. It introduces the brand, presents collections and new arrivals, and gives visitors a way to explore products."
+problem: "The site needed to feel as considered as the jewellery itself, while still making it easy for visitors to browse collections. Too much copy or visual clutter could take attention away from the products."
+goal: "Let product photography lead, introduce the brand story in a natural order and keep the path into collections clear."
+process: "The design is organised around the home-page journey: brand introduction, Our Story, New Collections, New Arrivals, the experts/process section and newsletter."
+features:
+  - title: "Let the product photography lead."
+    text: "Large jewellery images take the main visual space, while supporting copy stays short. The interface gives the pieces room to be noticed instead of competing with them for attention."
+  - title: "Tell the brand story before the shop gets busy."
+    text: "The page moves from the brand line into Our Story, then into New Collections and New Arrivals. This gives visitors a little context before they start exploring products."
+  - title: "Use colour and type to set the mood."
+    text: "Deep green and warm cream create a calm base, while the decorative serif heading typeface adds a more editorial feel. The shopping sections remain clear so the atmosphere does not get in the way of browsing."
+images:
+  - "Home page with large jewellery photos"
+  - "Our Story, New Collections and the New Arrival slider"
+  - "Our Experts Process section"
+  - "Footer with the newsletter"
 style:
-  fonts: ["Aura Luxess for headings", "Manrope for text"]
+  fonts: ["Aura Luxess for headings", "Manrope for body text"]
   colors:
     - name: "Cream"
       hex: "#F3EAE0"
@@ -46,5 +34,6 @@ style:
       hex: "#1E3330"
     - name: "Charcoal"
       hex: "#1E2122"
+note: "The jewellery is the main character here. The interface knows when to step out of the spotlight."
 behance: "https://www.behance.net/gallery/183000959/Eclat-Gems-Jewelry-website"
 ---

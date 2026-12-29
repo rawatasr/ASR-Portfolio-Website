@@ -1,0 +1,20 @@
+---
+// A numbered picture in a case study. While its file is missing, `npm run dev` shows the number, what the
+// picture should show and its size, on the background color of the cover. The published site leaves it out.
+import { Image } from 'astro:assets';
+import { findImage, ink } from '../projects';
+interface Props { project: string; image: number; alt: string; color?: string }
+const { project, image: number, alt, color = '#1d2022' } = Astro.props;
+const image = findImage(project, number);
+const file = String(number).padStart(2, '0');
+const widths = [480, 960, 1440, 2400].filter((width) => image && width <= image.width);
+---
+{image ? (
+  <div class="case-image reveal"><Image src={image} alt={alt} widths={widths.length ? widths : [image.width]} sizes="(max-width: 1300px) 94vw, (max-width: 1899px) 1200px, 1690px" /></div>
+) : import.meta.env.DEV && (
+  <div class="case-image missing reveal" style={`--panel:${color};--ink:${ink(color)}`}>
+    <p>Show: {alt}</p>
+    <p>2400 × 1350 px<br />Save as {file}.png</p>
+    <p class="missing-number">Image {file}</p>
+  </div>
+)}

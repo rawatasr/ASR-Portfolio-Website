@@ -58,7 +58,7 @@ if (work) {
 
   // Cards waiting off screen would otherwise load their image only as they slide in.
   whenVisible([work], { rootMargin: '100% 0px' }, () => {
-    for (const image of $$('img', row)) image.loading = 'eager';
+    for (const image of $$('img', row)) if (image.checkVisibility()) image.loading = 'eager';
   });
 
   // A sideways swipe on a touchpad moves the cards too, and stops at the first and last one.
@@ -75,49 +75,11 @@ if (work) {
 
   // Moving through the links with the keyboard brings each card into view.
   row.addEventListener('focusin', (event) => {
-    if (!distance || !event.target.matches(':focus-visible')) return;
+    if (!event.target.matches(':focus-visible')) return;
     const start = starts[cards.indexOf(event.target.closest('.port-card'))];
-    scrollBy({ top: Math.min(start, distance) - scrolled() });
+    if (distance) scrollBy({ top: Math.min(start, distance) - scrolled() });
+    else row.scrollTo({ left: start });
   });
-}
-
-// Case study screens: arrows, and dragging with a mouse.
-for (const slider of $$('[data-slider]')) {
-  const grid = slider.querySelector('.port-grid');
-  for (const button of $$('[data-dir]', slider)) {
-    button.addEventListener('click', () => grid.scrollBy({ left: button.dataset.dir * 420 }));
-  }
-
-  let startX = null;
-  let startLeft = 0;
-  let dragged = false;
-  grid.addEventListener('dragstart', (event) => event.preventDefault());
-  grid.addEventListener('pointerdown', (event) => {
-    if (event.pointerType !== 'mouse' || event.button !== 0) return;
-    startX = event.clientX;
-    startLeft = grid.scrollLeft;
-    dragged = false;
-  });
-  addEventListener('pointermove', (event) => {
-    if (startX === null) return;
-    const distance = event.clientX - startX;
-    if (Math.abs(distance) > 5) {
-      dragged = true;
-      grid.classList.add('dragging');
-    }
-    if (dragged) grid.scrollLeft = startLeft - distance;
-  });
-  const stop = () => {
-    startX = null;
-    grid.classList.remove('dragging');
-  };
-  addEventListener('pointerup', stop);
-  addEventListener('pointercancel', stop);
-  // Letting go after a drag must not open the project under the mouse.
-  grid.addEventListener('click', (event) => {
-    if (dragged) event.preventDefault();
-    dragged = false;
-  }, true);
 }
 
 // Hero: fit the name edge to edge, and move it slowly while scrolling.
