@@ -1,30 +1,37 @@
 ---
 title: "MedBot"
-tagline: "A clearer workspace for healthcare teams dealing with a lot of information."
+tagline: "Making complex healthcare information easier to understand and manage."
 type: "Web app"
-industry: "Healthcare and AI"
-year: 2026
+industry: "Healthcare & AI"
 role: "UI/UX Designer"
 tools: ["Figma"]
+tags: ["UI/UX Design", "Web App", "Healthcare", "Artificial Intelligence", "Dashboard Design", "Patient Management"]
+year: 2026
 order: 3
-coverAlt: "MedBot analytics dashboard on a tablet"
-coverColor: "#E5F3FE"
-intro: "MedBot is a healthcare platform with an AI assistant. It brings practice management, patient records, visit details, risk information and business analytics into one workspace."
-problem: "Medical teams move between different kinds of information all day: practices, patients, visits, risk scores and revenue. The challenge was to bring these areas together without making the interface feel like one giant spreadsheet."
-goal: "Give medical staff a clear starting point, make complex information easier to scan and help people understand where they are in the platform."
-process: "The project was organised into three phases: Discovery (4 days) for analysis and research, Strategy (8 days) for branding, functional planning and wireframes, and Solutions (12 days) for UX/UI design and the design system."
+topImage: "MedBot analytics dashboard on a tablet"
+intro: "MedBot is an AI-powered healthcare platform designed to help medical teams manage patients, visits and clinical information. It brings practice management, patient insights and analytics into one organised workspace."
+overview: "Healthcare teams work with different types of information every day. Patient records, visits, risk scores and revenue data can quickly become difficult to manage when they live in separate places."
+problem: "Medical teams need to move between different records and dashboards to understand what is happening across their practice. Too much information can make everyday tasks feel complicated."
+goal: "Design a central platform that makes important healthcare information easier to access, understand and act on."
+process: "The project was divided into three phases: Discovery, Strategy and Solutions. I worked through analysis and research, planned the product structure and wireframes, then developed the interface and design system."
 features:
-  - title: "Start with a question, not a maze of menus."
-    text: "The AI Clinical Assistant is the main entry point. Its chat interface asks, “What can I help with?” so medical staff can begin with a plain-language question instead of first figuring out which section to open."
-  - title: "Make the reason visible."
-    text: "The Patient Risk Intelligence table includes a “See Reasoning” action beside each row. This gives clinicians a way to inspect why a suggestion appears before deciding what to do with it. In a healthcare product, the explanation matters as much as the alert."
-  - title: "Keep the path from practice to patient clear."
-    text: "The information is organised in levels: practice, patient and individual visit. Breadcrumbs help users understand where they are and move back without losing their place."
+  - title: "Start with a question, not a complicated menu."
+    text: "The AI assistant sits at the centre of the experience. Medical staff can ask questions in everyday language instead of searching through multiple sections to find information."
+  - title: "Make important information easier to review."
+    text: "Patient risk information is presented in a structured table. A reasoning link allows users to explore why a particular suggestion was made, helping them review information more clearly."
+  - title: "Every detail has a place."
+    text: "The platform follows a clear path from medical practice to patient and individual visit. Breadcrumb navigation helps users understand where they are and move between sections without losing context."
 images:
-  - "Sign in, plan selection, and the AI Clinical Assistant asking “What can I help with?”"
-  - "Patient Risk Intelligence table with the See Reasoning action"
-  - "Medical Practice Management and patient visit details, with breadcrumbs"
+  - "Tablet with the MedBot sign-in screen"
+  - "Tablet with the details of a patient visit"
+  - "Patient Risk Intelligence table with a See Reasoning link in each row"
+  - "AI Clinical Assistant asking “What can I help with?”"
   - "Enterprise Risk & Revenue Analytics screen"
+captions:
+  - "A central workspace for medical teams."
+  - "AI assistance with a clear interface."
+  - "Patient information at a glance."
+  - "A structured approach to complex data."
 style:
   fonts: ["Manrope"]
   grid: "12-column grid"
@@ -37,6 +44,4 @@ style:
       hex: "#FFFFFF"
     - name: "Charcoal Black"
       hex: "#1C1C1C"
-note: "The AI can help surface information, but it shouldn’t become the mysterious all-knowing character in the room."
-behance: "https://www.behance.net/gallery/244174321/MedBot-AI-Driven-Healthcare-SaaS"
 ---

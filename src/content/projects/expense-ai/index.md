@@ -1,30 +1,38 @@
 ---
 title: "Expense.AI"
-tagline: "Make sense of your money without living inside a spreadsheet."
+tagline: "A clearer picture of your money, with a little help from AI."
 type: "Web app"
+category: "Web & Mobile App"
 industry: "Finance"
-year: 2026
 role: "UI/UX Designer"
 tools: ["Figma", "Photoshop", "Illustrator"]
+tags: ["UI/UX Design", "Web App", "Mobile App", "FinTech", "AI Integration", "Data Visualization"]
+year: 2026
 order: 4
-coverAlt: "Expense.AI spending dashboard on a tablet"
-coverColor: "#F3E6FF"
-intro: "Expense.AI is a personal finance dashboard for desktop and mobile. It brings income, expenses and investments together, with an AI assistant that can help add transactions and explore saving or investing ideas."
-problem: "Keeping track of money can become a chore. People have to enter expenses, understand where their money is going and make sense of several financial views. The design needed to make the information easier to work with."
-goal: "Make everyday expense tracking quicker, keep financial information readable and give the AI assistant a useful place within the dashboard."
-process: "I moved from research to UI concepts, then into UX/UI design and prototyping. The project involved 40+ hours of work and 30+ screens."
+topImage: "Expense.AI spending dashboard on a tablet"
+intro: "Expense.AI is a personal finance dashboard designed for desktop and mobile. It helps users track income, expenses and investments, while an AI assistant makes everyday financial tasks easier."
+overview: "Managing money often means switching between transaction lists, charts and calculations. Expense.AI brings these details together and adds a conversational assistant to make financial information easier to work with."
+problem: "Tracking expenses manually can take time, and financial dashboards can make it difficult to understand where money is going."
+goal: "Create a clear financial workspace where users can understand their spending, manage transactions and explore their financial data with AI assistance."
+process: "I moved from research to UI concepts, then into UX/UI design and prototyping. The project covered more than 30 screens and 40 hours of design work."
 features:
-  - title: "Add an expense in your own words."
-    text: "A user can type or say, “I spent ₹500 on Zomato yesterday.” The AI identifies the amount, category and date, then asks for confirmation before saving. The confirmation step keeps the user in control rather than silently adding a transaction."
-  - title: "Keep the assistant beside the numbers."
-    text: "The AI assistant opens next to the dashboard. Users can ask about their spending while the relevant figures are still visible, so they don’t have to keep switching between separate screens."
-  - title: "Make mobile feel designed for mobile."
-    text: "On smaller screens, the transactions table becomes a stack of cards and charts move into a single column. The layout changes to suit the available space instead of squeezing the desktop dashboard onto a phone."
+  - title: "Just say what you spent."
+    text: "Users can type or speak something like “I spent ₹500 on Zomato yesterday.” The AI identifies the amount, category and date, then asks for confirmation before saving the transaction."
+  - title: "Your numbers and your questions, together."
+    text: "The assistant opens beside the main dashboard. Users can explore their spending while keeping the financial overview visible."
+  - title: "The same information, a better fit."
+    text: "On mobile, the transaction table becomes a stack of cards and charts are arranged in a single column. The layout adapts to smaller screens without losing the important details."
 images:
-  - "Dashboard, and adding an expense by chat"
-  - "Dashboard with the AI assistant open beside the charts"
-  - "Dashboard, AI assistant and transactions on a phone"
-  - "Transactions page and Goals & Risk page"
+  - "Tablet with the Expense.AI dashboard"
+  - "Adding an expense by chat, with a question to confirm it"
+  - "Dashboard with the AI assistant open beside it"
+  - "Transactions page"
+  - "Dashboard on a phone, with the charts in one column"
+captions:
+  - "Your financial picture at a glance."
+  - "Ask questions while exploring your numbers."
+  - "Transactions made easier to understand."
+  - "Financial clarity across devices."
 style:
   fonts: ["Plus Jakarta Sans"]
   colors:
@@ -40,6 +48,4 @@ style:
       hex: "#F8F8F8"
     - name: "White"
       hex: "#FFFFFF"
-note: "The goal is to make money management less like doing taxes in a spreadsheet — and more like having the right information at hand."
-behance: "https://www.behance.net/gallery/244173911/ExpenseAI-Smart-Finance-Management-Dashboard"
 ---

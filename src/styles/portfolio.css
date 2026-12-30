@@ -32,7 +32,7 @@
    --around is the height of everything except the picture: heading, names and gaps. */
 .port-sec.pinned .lbl { margin-bottom: min(36px, 4vh); }
 .port-sec.pinned .port-head { margin-bottom: min(48px, 5.5vh); }
-.port-sec.pinned .port-card { max-width: calc((80vh - var(--around, 220px)) * 1100 / 840); }
+.port-sec.pinned .port-card { max-width: calc((80vh - var(--around, 220px)) * 4 / 3); }
 .port-sec.pinned .port-card a { scroll-margin-top: 0; } /* The whole card is in view already. */
 /* With reduced motion, or in a very short window, a mouse needs the scrollbar instead. */
 @media (pointer: fine) {
@@ -60,11 +60,8 @@
   .breadcrumbs ol { font-size: 14px; }
   .port-head .view-all { display: none; }
   .view-all-mobile { display: flex; margin-top: 40px; font-size: 16px; }
-  .port-grid .project-cover { aspect-ratio: 1; }
-  .port-grid .square { display: block; }
-  .port-grid .wide { display: none; }
   .port-sec.pinned .port-head { margin-bottom: min(32px, 4vh); }
-  .port-sec.pinned .port-card { width: 100%; min-width: 0; max-width: max(180px, 100vh - 400px); }
+  .port-sec.pinned .port-card { width: 100%; min-width: 0; max-width: max(240px, (100vh - 400px) * 4 / 3); }
   .port-sec.pinned .view-all-mobile { margin-top: 20px; }
   .not-found { padding: 48px 20px; }
   .not-found .stitle { font-size: clamp(28px, 7vw, 32px); }

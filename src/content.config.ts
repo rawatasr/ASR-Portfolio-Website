@@ -7,38 +7,37 @@ const hex = z.string().regex(/^#[0-9A-Fa-f]{6}$/);
 const projects = defineCollection({
   loader: glob({ pattern: '*/index.md', base: './src/content/projects' }),
   schema: z.object({
-    // Always
     title: z.string(),
     tagline: z.string(), // One line under the title
-    type: z.enum(['Mobile app', 'Web app', 'Website']), // For the filter and the cards
+    type: z.enum(['Mobile app', 'Web app', 'Website', 'Logo']), // Chooses the design of the case study. Also for the filter and the cards.
+    category: z.string().optional(), // Shown on the case study instead of the type, such as "Web & Mobile App"
     industry: z.string(),
-    year: z.number().int(),
     role: z.string(),
     tools: z.array(z.string()).min(1),
-    order: z.number().int(),
-    coverAlt: z.string(), // The cover itself is cover.webp, and cover-mobile.webp for phones.
-    // One of these. A cover with a plain background sits in a wide panel of that color. A cover with a picture
-    // behind the device fills the panel, and coverFocus says which part stays visible: 0 is the top, 100 the bottom.
-    coverColor: hex.optional(),
-    coverFocus: z.number().min(0).max(100).optional(),
-    intro: z.string(),
+    tags: z.array(z.string()).min(1), // The round tags, six for each project
+    order: z.number().int(), // 1 is the newest
+    draft: z.boolean().default(false), // A draft shows in `npm run dev`, but not on the published site.
+    // Two files without a number: cover.png is the picture on the cards, and top.png the first one of the case study.
+    topImage: z.string(), // What top.png shows
+    intro: z.string(), // The large text
+    overview: z.string(), // The small text under it
     problem: z.string(),
     goal: z.string(),
+    process: z.string(),
+    // The first goes with the project context, the second is the design decision. The design has no place for the third.
     features: z.array(z.object({ title: z.string(), text: z.string() })).length(3),
-    // What the pictures 01, 02, 03 and 04 show, in this order. Picture 2 is the file 02.png (or .jpg, .webp)
-    // in the project's own folder. While it is missing, `npm run dev` shows its number (see ImageSlot.astro).
-    images: z.array(z.string()).length(4),
+    // What the pictures 01, 02, 03... show, in this order. Picture 2 is the file 02.png (or .jpg, .webp) in the
+    // project's own folder. While it is missing, `npm run dev` shows its number and size (see CaseImage.astro).
+    // Mobile apps have 9, web apps 5, websites and logos 3.
+    images: z.array(z.string()).min(3),
     style: z.object({
-      fonts: z.array(z.string()).min(1),
+      fonts: z.array(z.string()).min(1), // "Inter", or "Inter for body text": the page shows only the name.
       grid: z.string().optional(),
-      colors: z.array(z.object({ name: z.string(), hex })).min(1), // The main color first
+      colors: z.array(z.object({ name: z.string(), hex })).min(1),
     }),
-    // Optional
-    platform: z.string().optional(), // Shown on the case study instead of the type, such as "iOS App"
-    process: z.string().optional(),
-    result: z.string().optional(),
-    note: z.string().optional(), // A personal line at the end
-    behance: z.url().optional(),
+    // Part of the text, but without a place in the design: these two and the grid above.
+    year: z.number().int().optional(),
+    captions: z.array(z.string()).optional(),
   }),
 });
 

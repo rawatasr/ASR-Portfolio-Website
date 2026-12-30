@@ -1,29 +1,41 @@
 ---
 title: "CoachNest"
-tagline: "Keep coaches, students and parents in the loop without the message chaos."
+tagline: "Keeping coaches, students and parents on the same page."
 type: "Mobile app"
 industry: "Education"
-year: 2026
 role: "UI/UX Designer"
 tools: ["Figma"]
+tags: ["UI/UX Design", "Mobile App", "EdTech", "Sports & Coaching", "Club Management", "Progress Tracking"]
+year: 2026
 order: 5
-coverAlt: "Phone with the CoachNest logo in front of chat, welcome and schedule screens"
-coverFocus: 6
-intro: "CoachNest is a mobile app concept for learning groups, clubs and coaching environments. It brings schedules, messages, photos and progress updates into one place for coaches, students and parents."
-problem: "A class or club can generate a lot of small updates: schedule changes, messages, photos, attendance and goals. When those details are scattered, it becomes harder for everyone to stay on the same page."
-goal: "Put the most useful updates near the home screen, support people who belong to more than one group and make progress easy to check."
+topImage: "Phone with the CoachNest logo in front of chat, welcome and schedule screens"
+intro: "CoachNest is a mobile app concept for clubs, schools and coaching classes. It brings schedules, messages, photos and progress tracking into one shared experience for coaches, students and parents."
+overview: "Managing a class or club involves more than just attending sessions. People need to stay updated, communicate and keep track of progress. CoachNest brings these everyday activities together."
+problem: "Schedules, messages, payments, photos and progress updates can become scattered across different platforms. This makes it harder for everyone involved to stay informed."
+goal: "Design a shared experience that keeps important updates and activities organised for different user roles."
+process: "The project material focuses on the app’s main screens and interactions. The design brings schedules, club switching, attendance and communication into one mobile experience."
 features:
-  - title: "Put today’s important updates first."
-    text: "The home screen leads with upcoming sessions, followed by recent messages and new photos. That order helps users check what is happening next before browsing older updates."
-  - title: "One account, different roles."
-    text: "A person may belong to multiple clubs and have a different role in each — for example, a coach in one and a parent in another. The profile switcher lets them move between those contexts without needing separate accounts."
-  - title: "Make progress easy to check."
-    text: "Attendance is shown by month, while goals include a due date, status and a “Mark as complete” action. These details give coaches, students and parents a shared view of progress."
+  - title: "See what needs attention first."
+    text: "The home screen starts with upcoming sessions, followed by recent messages and new photos. Important information is visible without needing to explore several sections."
+  - title: "Move between roles without the confusion."
+    text: "Users can belong to multiple clubs and have different roles in each. A profile-switching experience makes it easier to move between those spaces."
+  - title: "Small steps deserve to be seen."
+    text: "Attendance is presented by month, while goals include due dates and status indicators. A Mark as Complete action makes progress easier to manage."
 images:
-  - "Welcome, create account, and the home screen in light and dark mode"
+  - "CoachNest app icon and name on a blue background"
+  - "CoachNest app icon on the home screen of a phone"
+  - "Phone with the CoachNest home screen, which starts with upcoming sessions"
+  - "Welcome screen"
   - "Profile switcher with a different role in each club"
-  - "Attendance by month, and the details of a goal"
-  - "Group chat and Memories screens"
+  - "Attendance by month"
+  - "Group chat"
+  - "Goal details"
+  - "Memories"
+captions:
+  - "Everything important, in one place."
+  - "Switch between clubs and roles."
+  - "Keep attendance easy to follow."
+  - "Celebrate progress along the way."
 style:
   fonts: ["Nunito Sans"]
   colors:
@@ -39,6 +51,4 @@ style:
       hex: "#232323"
     - name: "White"
       hex: "#FFFFFF"
-note: "A bit like the team group chat before the big match — except the key update is that practice moved to 5 PM."
-behance: "https://www.behance.net/gallery/244173503/CoachNest-Where-Learning-Takes-Shape"
 ---

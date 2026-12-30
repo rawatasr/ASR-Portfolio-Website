@@ -1,30 +1,35 @@
 ---
 title: "Designing Agency"
-tagline: "A creative agency website with a little design-tool energy."
+tagline: "A creative agency website where the design does the talking."
 type: "Website"
-industry: "Design and marketing"
-year: 2023
+industry: "Design & Marketing"
 role: "UI/UX Designer"
 tools: ["Photoshop", "Figma"]
-order: 11
-coverAlt: "Designing Agency home page on a tablet, with an orange accent on black"
-coverColor: "#111111"
-intro: "This website concept is for a creative agency offering graphic design, web design, branding and social marketing. It introduces the agency’s work, services, process and client feedback."
-problem: "An agency’s website is also a sample of its creative work. It needs a distinctive visual point of view, but visitors should still be able to understand the services and find a way to make contact."
-goal: "Create a strong opening, give featured projects a clear place, organise the service information and finish with a direct contact prompt."
-process: "The home page moves from the hero into featured projects, services, process, client feedback and contact. The visual direction stays consistent so the page feels connected from beginning to end."
+tags: ["UI/UX Design", "Website Design", "Creative Agency", "Graphic Design", "Branding", "Digital Marketing"]
+year: 2023
+order: 7
+topImage: "Designing Agency home page on a tablet, with an orange accent on black"
+intro: "Designing Agency is a dark, high-contrast website concept for a creative agency offering graphic design, web design, branding and social marketing. It introduces the agency’s work, services and process through a bold visual experience."
+overview: "An agency’s own website is often its first portfolio piece. The challenge was to make the website feel like a demonstration of the agency’s creative abilities while keeping its services easy to understand."
+problem: "The website needed to balance creative expression with clear communication. A visually interesting page would not be enough if visitors couldn’t understand the services or find the next step."
+goal: "Create a distinctive agency homepage that showcases creative work, communicates the available services and encourages visitors to make contact."
+process: "I organised the experience around featured projects, services, the agency process, client feedback and a clear contact section. The visual direction used a dark foundation with a strong orange accent."
 features:
-  - title: "Frame the hero like a creative workspace."
-    text: "The main headline sits inside a Figma-style window. The reference connects the opening to the agency’s creative and digital work, giving the first screen a recognisable visual hook."
-  - title: "Let one accent colour do the heavy lifting."
-    text: "Orange is used against a near-black background to highlight key words, active service information and the contact section. Keeping the accent consistent gives the page a clear visual thread."
-  - title: "Finish with a direct invitation."
-    text: "The closing orange section asks, “Need marketers for your business? Contact us.” It gives the page a clear final action rather than ending on another block of general information."
+  - title: "Make the website feel like the work itself."
+    text: "The main headline sits inside a Figma-inspired window. This visual approach connects the website’s interface with the creative services offered by the agency."
+  - title: "Let one color guide the experience."
+    text: "Orange stands out against the near-black background. It highlights important words, active services and key interaction points throughout the page."
+  - title: "Finish with a clear invitation."
+    text: "The closing orange section asks visitors if they need marketers for their business and invites them to get in touch. It gives the page a memorable ending and a direct next step."
 images:
-  - "Website hero with the headline inside a Figma-style window"
-  - "Featured projects and services with orange accents"
-  - "Orange contact section and footer"
-  - "Process and client review sections"
+  - "Designing Agency home page on a screen, with the headline inside a Figma-style window"
+  - "First half of the home page: headline, featured projects and services"
+  - "Second half of the home page: process, client feedback and the orange contact section"
+captions:
+  - "A creative workspace as the first impression."
+  - "Selected work takes centre stage."
+  - "Services with a clear visual identity."
+  - "One bold invitation to get in touch."
 style:
   fonts: ["Familjen Grotesk for headings", "Product Sans for body text"]
   colors:
@@ -36,6 +41,4 @@ style:
       hex: "#252525"
     - name: "White"
       hex: "#FFFFFF"
-note: "A Figma-style window is a nice nod to the creative process — without making the whole site look like a screenshot of Figma."
-behance: "https://www.behance.net/gallery/186684903/Designing-Agency"
 ---

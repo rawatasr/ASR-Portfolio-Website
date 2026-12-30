@@ -6,13 +6,14 @@ import youtube from '../assets/youtube.webp';
 import memoji from '../assets/memoji.webp';
 import linkedin from '../assets/icons/linkedin.svg?url';
 import behance from '../assets/icons/behance.svg?url';
-import { site } from '../site';
+import { site, url } from '../site';
 ---
 <section class="hero" id="home">
   <h1 class="hero-bg-name" id="heroBg">Arvind Rawat</h1>
   <Image class="hero-portrait" src={portrait} alt="Portrait of Arvind Rawat" loading="eager" fetchpriority="high" />
   <div class="hero-role">UI/UX DESIGNER &amp;<br />CREATIVE DEVELOPER</div>
   <div class="hero-social">
+    <a class="pill-btn hero-work" href={url('work/')}>See my work</a>
     <a class="pill-btn" href={site.linkedin} target="_blank" rel="noopener"><img src={linkedin} alt="" />LinkedIn</a>
     <a class="pill-btn" href={site.behance} target="_blank" rel="noopener"><img src={behance} alt="" />Behance</a>
   </div>

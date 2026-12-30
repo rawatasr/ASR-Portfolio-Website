@@ -5,14 +5,14 @@ import ProjectCard from './ProjectCard.astro';
 import { getProjects } from '../projects';
 const projects = await getProjects();
 const first = 6; // Shown before "More": three full rows.
-const eager = ['square', 'wide'] as const; // The first two covers are in view when the page opens.
 const slug = (type: string) => type.toLowerCase().replace(' ', '-');
 const filters = [
   { label: 'All', value: 'all' },
   { label: 'Mobile Apps', value: 'mobile-app' },
   { label: 'Web Apps', value: 'web-app' },
   { label: 'Websites', value: 'website' },
-];
+  { label: 'Logos', value: 'logo' },
+].filter(({ value }) => value === 'all' || projects.some(({ data }) => slug(data.type) === value)); // Only types with a project
 ---
 <section class="work wrap">
   <p class="lbl">// MY WORK</p>
@@ -26,7 +26,7 @@ const filters = [
 
   <ul class="work-list folded">
     {projects.map((project, i) => (
-      <ProjectCard project={project} heading="h2" class={i < first ? undefined : 'later'} eager={eager[i]} data-type={slug(project.data.type)} />
+      <ProjectCard project={project} heading="h2" class={i < first ? undefined : 'later'} eager={i < 2} data-type={slug(project.data.type)} />
     ))}
   </ul>
 

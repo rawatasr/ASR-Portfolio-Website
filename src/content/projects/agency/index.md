@@ -1,30 +1,35 @@
 ---
 title: "Agency"
-tagline: "A bold first impression for a digital marketing agency."
+tagline: "A bold digital presence for a team that makes brands stand out."
 type: "Website"
 industry: "Marketing"
-year: 2023
 role: "UI/UX Designer"
 tools: ["Figma"]
-order: 13
-coverAlt: "Agency home page on a desktop monitor, with a bold pink and blue headline"
-coverFocus: 20
-intro: "This website concept presents a digital marketing agency, its services and its work. The page is designed to introduce the agency and make it easy for visitors to get in touch."
-problem: "An agency website has to show personality while quickly explaining what the team offers. If the visual style takes over completely, visitors may remember the headline but miss the services or contact route."
-goal: "Create a memorable hero, use colour to guide attention through the page and keep contact actions easy to find."
-process: "The page is arranged around a simple visitor journey: hero, about section, services, clients, blog and contact. The design uses a consistent visual language to connect those sections."
+tags: ["UI/UX Design", "Website Design", "Digital Marketing", "Creative Agency", "Landing Page", "Visual Storytelling"]
+year: 2023
+order: 9
+topImage: "Agency home page on a desktop monitor, with a bold pink and blue headline"
+intro: "Agency is a premium website concept for a digital marketing agency. It introduces the agency’s services, showcases its work and gives potential clients a clear way to get in touch."
+overview: "A marketing agency’s website needs to communicate its personality quickly. It should feel distinctive while giving visitors a clear understanding of what the agency offers."
+problem: "Marketing websites often compete for attention with similar layouts and messaging. The challenge was to create a first impression that felt confident and memorable."
+goal: "Design a bold website experience that communicates the agency’s personality, presents its services and makes contacting the team simple."
+process: "I structured the website around the hero, agency introduction, services, client showcase, blog and contact sections. The visual direction focused on strong typography and contrast."
 features:
-  - title: "Let the headline own the first screen."
-    text: "“The only marketing team you’ll ever need!” is set in a tall, condensed typeface and supported by social icons. It gives the page an energetic opening and makes the agency’s positioning clear."
-  - title: "Use colour as a guide, not decoration."
-    text: "Blue, pink and purple highlight selected words and featured content against the dark background. The accents help create rhythm while keeping the overall page recognisable."
-  - title: "Keep the contact route close."
-    text: "Contact actions appear in the menu, after the introduction and again in a dedicated closing section. Visitors can take the next step without having to search for it."
+  - title: "Make the first screen count."
+    text: "The oversized headline takes centre stage, immediately communicating the agency’s purpose. A tall, narrow typeface and surrounding social icons give the hero its distinctive character."
+  - title: "Let the important details stand out."
+    text: "Blue, pink and purple accents break through the dark background. These colors guide attention towards key words and featured services."
+  - title: "Don’t make people search for the next step."
+    text: "Contact actions appear in the navigation, after the introduction and again in a dedicated closing section. Visitors have multiple clear opportunities to start a conversation."
 images:
-  - "Website hero with the headline"
-  - "Services with blue, pink and purple accents, and the About section with video"
-  - "Contact section and footer"
-  - "Clients and blog sections"
+  - "Agency home page on a screen, with the oversized headline"
+  - "First half of the home page: headline, introduction and services"
+  - "Second half of the home page: clients, blog, contact and footer"
+captions:
+  - "A first impression that speaks loudly."
+  - "Services presented with confidence."
+  - "A bold visual language for a creative team."
+  - "Ready to work together?"
 style:
   fonts: ["Thunder for headings", "Neue Haas Grotesk for body text"]
   colors:
@@ -36,6 +41,4 @@ style:
       hex: "#7B6CEB"
     - name: "White"
       hex: "#FFFFFF"
-note: "The hero gets its superhero entrance. The rest of the page still has to explain the mission."
-behance: "https://www.behance.net/gallery/182919533/agency-Digital-Marketing-Website"
 ---

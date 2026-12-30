@@ -1,30 +1,35 @@
 ---
 title: "Éclat Gems"
-tagline: "A quieter kind of luxury, with the jewellery doing the talking."
+tagline: "A digital experience inspired by the beauty of fine jewelry."
 type: "Website"
-industry: "Jewellery and e-commerce"
-year: 2023
+industry: "Jewelry"
 role: "UI/UX Designer"
 tools: ["Figma"]
-order: 12
-coverAlt: "Éclat Gems home page on a tablet, with jewelry photos on dark green"
-coverColor: "#1E3330"
-intro: "Éclat Gems is a fine-jewellery e-commerce website concept. It introduces the brand, presents collections and new arrivals, and gives visitors a way to explore products."
-problem: "The site needed to feel as considered as the jewellery itself, while still making it easy for visitors to browse collections. Too much copy or visual clutter could take attention away from the products."
-goal: "Let product photography lead, introduce the brand story in a natural order and keep the path into collections clear."
-process: "The design is organised around the home-page journey: brand introduction, Our Story, New Collections, New Arrivals, the experts/process section and newsletter."
+tags: ["UI/UX Design", "E-Commerce", "Jewelry", "Luxury Branding", "Website Design", "Product Showcase"]
+year: 2023
+order: 8
+topImage: "Éclat Gems home page on a tablet, with jewelry photos on dark green"
+intro: "Éclat Gems is an online jewelry store concept designed to showcase fine jewelry through elegant visuals and a refined shopping experience. The website introduces the brand, highlights collections and guides visitors towards discovering its pieces."
+overview: "Jewelry is about more than the product itself. The presentation, atmosphere and story behind a collection all contribute to how people experience a brand. This website explores a more editorial approach to online jewelry shopping."
+problem: "The website needed to communicate elegance and quality while keeping browsing and shopping simple. Too many visual distractions could take attention away from the jewelry."
+goal: "Create a refined online experience where product imagery, brand storytelling and simple navigation work together."
+process: "I focused on the website structure, visual hierarchy and presentation of the brand’s collections. The experience was organised around storytelling, discovery and shopping."
 features:
-  - title: "Let the product photography lead."
-    text: "Large jewellery images take the main visual space, while supporting copy stays short. The interface gives the pieces room to be noticed instead of competing with them for attention."
-  - title: "Tell the brand story before the shop gets busy."
-    text: "The page moves from the brand line into Our Story, then into New Collections and New Arrivals. This gives visitors a little context before they start exploring products."
-  - title: "Use colour and type to set the mood."
-    text: "Deep green and warm cream create a calm base, while the decorative serif heading typeface adds a more editorial feel. The shopping sections remain clear so the atmosphere does not get in the way of browsing."
+  - title: "Sometimes the image says enough."
+    text: "Large product photographs take the lead across the website. Text remains concise so visitors can focus on the details, materials and appearance of each piece."
+  - title: "Let visitors discover the brand."
+    text: "The homepage moves from the brand introduction to Our Story, New Collections and New Arrivals. This creates a more personal journey before visitors begin exploring products."
+  - title: "Quiet details, lasting impressions."
+    text: "A deep green and warm cream palette works with decorative typography to create a calm and premium atmosphere. The visual system supports the jewelry rather than competing with it."
 images:
-  - "Home page with large jewellery photos"
-  - "Our Story, New Collections and the New Arrival slider"
-  - "Our Experts Process section"
-  - "Footer with the newsletter"
+  - "Éclat Gems home page on a screen, with large jewelry photos"
+  - "First half of the home page: brand introduction, Our Story and New Collections"
+  - "Second half of the home page: New Arrivals, Our Experts Process and the footer"
+captions:
+  - "An elegant welcome to Éclat Gems."
+  - "Discover the story behind the collection."
+  - "Every detail deserves attention."
+  - "A quieter kind of luxury."
 style:
   fonts: ["Aura Luxess for headings", "Manrope for body text"]
   colors:
@@ -34,6 +39,4 @@ style:
       hex: "#1E3330"
     - name: "Charcoal"
       hex: "#1E2122"
-note: "The jewellery is the main character here. The interface knows when to step out of the spotlight."
-behance: "https://www.behance.net/gallery/183000959/Eclat-Gems-Jewelry-website"
 ---

@@ -68,6 +68,6 @@ if (last && !last.hidden) last.scrollIntoView({ block: 'center', behavior: 'inst
 // The covers behind "More" load when the visitor gets near the button, so they are there at once.
 new IntersectionObserver(([entry], observer) => {
   if (!entry.isIntersecting) return;
-  projects.forEach((project, i) => { project.querySelector(i % 2 ? '.wide' : '.square').loading = 'eager'; });
+  for (const image of list.querySelectorAll('.project-cover img')) image.loading = 'eager';
   observer.disconnect();
 }, { rootMargin: '100% 0px' }).observe(more);

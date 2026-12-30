@@ -1,0 +1,34 @@
+---
+// A picture in a case study, with the size it has in the design: the top image, or one of the numbered ones. While
+// its file is missing, `npm run dev` shows its number, what the picture should show and the size to export. The
+// published site leaves it out.
+import { Image } from 'astro:assets';
+import { findImage } from '../projects';
+interface Props {
+  project: string;
+  name: number | 'top'; // 4 is the file 04.png, and "top" is top.png.
+  alt: string;
+  width: number;
+  height: number;
+  // full: as wide as the screen. page: a whole web page, as tall as it is. cutout: a device on a transparent background.
+  shape?: 'full' | 'page' | 'cutout';
+  eager?: boolean;
+}
+const { project, name, alt, width, height, shape, eager = false } = Astro.props;
+const image = findImage(project, name);
+const file = String(name).padStart(2, '0');
+const widths = [320, 640, 960, 1440, 1920, 2880].filter((size) => image && size < image.width);
+const sizes = shape === 'full' ? '100vw' : `(max-width: 900px) 94vw, (max-width: 1899px) ${width}px, ${Math.round(width * 1.363)}px`;
+const size = shape === 'page' ? `${width * 2} px wide, as tall as the page` : `${width * 2} × ${height * 2} px${shape === 'cutout' ? ', transparent background' : ''}`;
+---
+{image ? (
+  <div class:list={['case-image', shape, { reveal: !eager }]} style={`--ratio:${width}/${height}`}>
+    <Image src={image} alt={alt} widths={[...widths, image.width]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
+  </div>
+) : import.meta.env.DEV && (
+  <div class:list={['case-image missing', shape]} style={`--ratio:${width}/${height}`}>
+    <p class="missing-number">{name === 'top' ? 'Top image' : `Image ${file}`}</p>
+    <p>{alt}</p>
+    <p>{size}<br />Save as {file}.png</p>
+  </div>
+)}

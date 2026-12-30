@@ -1,0 +1,44 @@
+---
+// The phone screens of a mobile app, in one row that runs off the screen. The row stays in place while the page
+// scrolls, and the phones move sideways until the last one is in view, like the projects on the home page.
+// On phones the row is swiped. Without a script, or with reduced motion, all phones fit next to each other.
+import type { CollectionEntry } from 'astro:content';
+import CaseImage from './CaseImage.astro';
+import { findImage } from '../projects';
+interface Props { project: CollectionEntry<'projects'>; first: number }
+const { project: { id, data }, first } = Astro.props;
+const screens = data.images
+  .map((alt, i) => ({ alt, name: i + 1 }))
+  .filter(({ name }) => name >= first && (import.meta.env.DEV || findImage(id, name)));
+---
+{screens.length > 0 && (
+  <div class="case-screens">
+    <ul class="wrap" aria-label="Screens">
+      {screens.map((screen) => <li><CaseImage project={id} {...screen} width={325} height={665} shape="cutout" /></li>)}
+    </ul>
+  </div>
+)}
+
+<script>
+  const section = document.querySelector<HTMLElement>('.case-screens');
+  if (section) {
+    const row = section.querySelector('ul')!;
+    let distance = 0; // How far the phones have to move, in pixels.
+    let top = 0; // Where the row stays: in the middle of the screen.
+    const move = () => {
+      if (distance) row.style.translate = `${-Math.min(Math.max(top - section.getBoundingClientRect().top, 0), distance)}px`;
+    };
+    const measure = () => {
+      // The styles decide on which screens the row stays in place.
+      distance = getComputedStyle(row).position === 'sticky' ? row.scrollWidth - row.clientWidth : 0;
+      top = (innerHeight - row.offsetHeight) / 2;
+      section.style.setProperty('--distance', `${distance}px`);
+      section.style.setProperty('--top', `${top}px`);
+      row.style.translate = '';
+      move();
+    };
+    new ResizeObserver(measure).observe(row);
+    addEventListener('resize', measure);
+    addEventListener('scroll', move, { passive: true });
+  }
+</script>

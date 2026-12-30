@@ -1,14 +1,17 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import CaseChapter from '../../components/CaseChapter.astro';
-import CaseFeature from '../../components/CaseFeature.astro';
+import CaseContext from '../../components/CaseContext.astro';
+import CaseDecision from '../../components/CaseDecision.astro';
 import CaseHeader from '../../components/CaseHeader.astro';
+import CaseImage from '../../components/CaseImage.astro';
+import CaseIntro from '../../components/CaseIntro.astro';
+import CaseScreens from '../../components/CaseScreens.astro';
+import CaseStyle from '../../components/CaseStyle.astro';
 import RelatedWork from '../../components/RelatedWork.astro';
-import memoji from '../../assets/memoji.webp';
 import '../../styles/work.css';
 import '../../styles/case-study.css';
-import { accent, getProjects, ink, platform } from '../../projects';
+import { fontLink } from '../../fonts';
+import { getProjects } from '../../projects';
 import { site } from '../../site';
 
 export async function getStaticPaths() {
@@ -17,54 +20,57 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { id, data } = project;
-const facts = { Role: data.role, Year: data.year, Platform: data.platform ?? platform[data.type], Industry: data.industry };
-const context = { 'The problem': data.problem, 'The goal': data.goal, 'The process': data.process, 'The result': data.result };
-const chapter = (number: number) => ({ project: id, number, alt: data.images[number - 1], color: data.coverColor });
+/** One of the numbered pictures, with its size in the design. */
+const picture = (name: number, width: number, height: number) => ({ project: id, name, alt: data.images[name - 1], width, height });
 ---
 <Base
   title={`${data.title} case study | ${site.name}`}
   description={data.intro}
   breadcrumbs={[{ label: 'Work', path: 'work/' }, { label: data.title }]}
 >
-  <article class="case" style={`--accent:${accent(data.style.colors)}`}>
+  <link slot="head" rel="stylesheet" href={fontLink(data)} />
+  {/* Each type of project has its own design. They share the parts, in a different order. */}
+  <article class="case">
     <CaseHeader project={project} />
+    <CaseIntro data={data} />
 
-    <section class="case-text case-overview wrap reveal">
-      <h2 class="lbl">// OVERVIEW</h2>
-      <div>
-        <p class="case-lead">{data.intro}</p>
-        <dl class="case-facts">
-          {Object.entries(facts).map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
-        </dl>
-      </div>
-    </section>
-
-    <CaseChapter {...chapter(1)}>
-      <div class="reveal">
-        <h2 class="lbl">// PROJECT CONTEXT</h2>
-        {Object.entries(context).map(([title, text]) => text && <div class="case-row"><h3>{title}</h3><p>{text}</p></div>)}
-      </div>
-      <CaseFeature label="Key feature" {...data.features[0]} />
-    </CaseChapter>
-    <CaseChapter {...chapter(2)}><CaseFeature label="Design decision" {...data.features[1]} /></CaseChapter>
-    <CaseChapter {...chapter(3)}><CaseFeature label="Design decision" {...data.features[2]} /></CaseChapter>
-    <CaseChapter {...chapter(4)}>
-      <div class="reveal">
-        <h2 class="lbl">// VISUAL STYLE</h2>
-        <div class="case-row"><h3>Typography</h3><p class="case-lead">{data.style.fonts.map((font) => <span>{font}</span>)}</p></div>
-        {data.style.grid && <div class="case-row"><h3>Layout</h3><p class="case-lead">{data.style.grid}</p></div>}
-      </div>
-      <ul class="case-colors reveal" slot="wide" aria-label="Colors">
-        {data.style.colors.map(({ name, hex }) => <li style={`background:${hex};color:${ink(hex)}`}><strong>{name}</strong><span>{hex}</span></li>)}
-      </ul>
-    </CaseChapter>
-
-    {data.note && (
-      <section class="case-text case-note wrap reveal">
-        <Image src={memoji} alt="" width={192} height={192} />
-        <div><p class="case-lead">{data.note}</p><p>{site.name}</p></div>
-      </section>
+    {data.type === 'Mobile app' && (
+      <>
+        <div class="case-pair wrap"><CaseImage {...picture(1, 563, 670)} /><CaseImage {...picture(2, 637, 670)} /></div>
+        <CaseContext data={data} />
+        <CaseImage {...picture(3, 1440, 870)} shape="full" />
+        <CaseDecision data={data} />
+        <CaseScreens project={project} first={4} />
+        <CaseStyle data={data} />
+      </>
     )}
+
+    {data.type === 'Web app' && (
+      <>
+        <div class="case-device wrap"><CaseImage {...picture(1, 1240, 986)} shape="cutout" /></div>
+        <CaseContext data={data} />
+        <CaseImage {...picture(2, 1440, 870)} shape="full" />
+        <CaseDecision data={data} />
+        <div class="case-gallery wrap"><CaseImage {...picture(3, 1240, 800)} /><CaseImage {...picture(4, 760, 762)} /><CaseImage {...picture(5, 456, 762)} /></div>
+        <CaseStyle data={data} />
+      </>
+    )}
+
+    {data.type === 'Website' && (
+      <>
+        <CaseImage {...picture(1, 1440, 870)} shape="full" />
+        <CaseContext data={data} />
+        <CaseStyle data={data} />
+        <CaseDecision data={data} />
+        <div class="case-pages wrap"><CaseImage {...picture(2, 1240, 2155)} shape="page" /><CaseImage {...picture(3, 1240, 2155)} shape="page" /></div>
+      </>
+    )}
+
+    {data.type === 'Logo' && (
+      <div class="case-gallery wrap"><CaseImage {...picture(1, 1240, 800)} /><CaseImage {...picture(2, 760, 532)} /><CaseImage {...picture(3, 456, 532)} /></div>
+    )}
+
+    <hr class="case-end wrap" />
   </article>
 
   <RelatedWork current={id} type={data.type} />

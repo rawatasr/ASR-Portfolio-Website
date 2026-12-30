@@ -1,0 +1,14 @@
+---
+// The mouse pointer of the whole site: an arrow with a name tag, like another person's cursor in a design tool.
+// Decoration only. Without a mouse, or without JavaScript, the normal pointer stays.
+const name = 'stranger';
+---
+<div class="cursor" id="cursor" aria-hidden="true">
+  <div class="cursor-name"><span>{name}</span></div>
+  <div class="cursor-arrow">
+    <svg width="22" height="22" viewBox="0 0 22 22"><path d="M1 1 20.5 8.2 12 12 8.2 20.5Z" /></svg>
+  </div>
+</div>
+<script>
+  import '../scripts/cursor.js';
+</script>

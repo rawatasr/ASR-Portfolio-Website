@@ -12,9 +12,15 @@ function whenVisible(elements, options, run) {
   elements.forEach((element) => observer.observe(element));
 }
 
-// Fade sections in, and load large backgrounds shortly before they are needed.
+// Fade sections in.
 whenVisible($$('.reveal'), { threshold: 0.1 }, (el) => el.classList.add('visible'));
-whenVisible($$('.lazy-bg'), { rootMargin: '150px 0px' }, (el) => el.classList.add('lazy-bg-loaded'));
+
+// Large backgrounds wait until the top of the page is ready (on the home page, behind the loader), then
+// all download at once, so the footer is not black. A visitor who scrolls sooner gets them on the way.
+const loadBackground = (el) => el.classList.add('lazy-bg-loaded');
+whenVisible($$('.lazy-bg'), { rootMargin: '150px 0px' }, loadBackground);
+const whenLoaded = (run) => (document.readyState === 'complete' ? run() : addEventListener('load', run, { once: true }));
+whenLoaded(() => $$('.lazy-bg').forEach(loadBackground));
 
 // Home portfolio: the section stays in place while the page scrolls, and the cards move
 // sideways until the last one is in view. On phones the cards are swiped instead.
@@ -56,9 +62,9 @@ if (work) {
   addEventListener('scroll', move, { passive: true });
   row.addEventListener('scroll', () => markDot(row.scrollLeft), { passive: true });
 
-  // Cards waiting off screen would otherwise load their image only as they slide in.
-  whenVisible([work], { rootMargin: '100% 0px' }, () => {
-    for (const image of $$('img', row)) if (image.checkVisibility()) image.loading = 'eager';
+  // The other pictures of the home page follow then too, except hidden ones.
+  whenLoaded(() => {
+    for (const image of $$('.stage img[loading="lazy"]')) if (image.checkVisibility()) image.loading = 'eager';
   });
 
   // A sideways swipe on a touchpad moves the cards too, and stops at the first and last one.

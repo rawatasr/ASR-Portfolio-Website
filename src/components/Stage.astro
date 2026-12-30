@@ -15,8 +15,7 @@ const { breadcrumbs } = Astro.props;
 <script>
   const stage = document.querySelector<HTMLElement>('.stage')!;
   const end = document.querySelector<HTMLElement>('.page-end')!;
-  // The contact section goes under the page only when the visitor gets near it, so its
-  // background isn't downloaded before that.
+  // The contact section goes under the page only when the visitor gets near it.
   new IntersectionObserver(([entry], observer) => {
     if (!entry.isIntersecting) return;
     end.classList.add('under');

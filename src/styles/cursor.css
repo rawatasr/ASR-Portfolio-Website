@@ -1,0 +1,45 @@
+/* ── MOUSE POINTER ──
+   An arrow with a name tag, on every page. The markup is in src/components/Cursor.astro, and
+   src/scripts/cursor.js moves it. "has-cursor" is on <html> only while the arrow shows, so the normal
+   pointer comes back wherever the arrow can't go. */
+.cursor { position: fixed; inset: 0; z-index: 10000; overflow: clip; pointer-events: none; visibility: hidden; }
+.has-cursor .cursor { visibility: visible; }
+.has-cursor, .has-cursor * { cursor: none !important; }
+
+.cursor-arrow, .cursor-name { position: absolute; top: 0; left: 0; will-change: translate; }
+.cursor-arrow svg {
+  display: block;
+  margin: -1px 0 0 -1px; /* The tip of the arrow is the exact point that is clicked. */
+  overflow: visible;
+  transform-origin: 1px 1px;
+  transition: scale 0.18s ease-out;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+.cursor-arrow path { fill: var(--purple); stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+.cursor-name span {
+  display: block;
+  padding: 5px 11px 6px;
+  border-radius: 99px;
+  background: var(--purple);
+  box-shadow: 0 0 0 1.5px #fff, 0 2px 8px rgba(0, 0, 0, 0.3);
+  font: 600 13px/1.2 var(--ff-body);
+  color: #fff;
+  white-space: nowrap;
+  translate: 20px 18px;
+  transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease;
+}
+/* Near the right and bottom edges the name goes to the other side. */
+.cursor.flip-x span { translate: calc(-100% - 6px) 18px; }
+.cursor.flip-y span { translate: 20px calc(-100% - 6px); }
+.cursor.flip-x.flip-y span { translate: calc(-100% - 6px) calc(-100% - 6px); }
+
+/* The normal hand is gone, so the arrow grows a little over everything that can be clicked. */
+.cursor.on-link svg { scale: 1.2; }
+.cursor.pressed svg { scale: 0.92; }
+/* On a project card the pink "View" circle does the talking. */
+.cursor.on-card span { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-arrow svg, .cursor-name span { transition: none; }
+}
+@media print { .cursor { display: none; } }

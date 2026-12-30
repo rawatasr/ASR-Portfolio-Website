@@ -4,6 +4,9 @@ let currentQuality = 'auto';
 let isVideoLoaded = false;
 const PLYR_CSS_URL = 'https://cdn.plyr.io/3.7.8/plyr.css';
 const PLYR_JS_URL = 'https://cdn.plyr.io/3.7.8/plyr.js';
+// Fingerprints of these two files. The browser refuses a file that was changed on the other server.
+const PLYR_CSS_HASH = 'sha384-FDFJN4eDoTbFzL8KHLAOmtAicPaFc44D0JrdAwgO91ZDgGmAHrcpMWLCwTxBSVI7';
+const PLYR_JS_HASH = 'sha384-h7DbRbV9+m2ei8I957w+aTG5uTe4ZGvd81tIHJKueVXOAvqW7FSN/MB5ujB4MHUu';
 const VIMEO_JS_URL = 'https://player.vimeo.com/api/player.js';
 
 // Handle play button click - lazy load video
@@ -39,9 +42,9 @@ async function loadVideo() {
   
   try {
     await Promise.all([
-      loadStylesheet(PLYR_CSS_URL),
+      loadStylesheet(PLYR_CSS_URL, PLYR_CSS_HASH),
       loadScript(VIMEO_JS_URL),
-      loadScript(PLYR_JS_URL)
+      loadScript(PLYR_JS_URL, PLYR_JS_HASH)
     ]);
   } catch (error) {
     console.error('Error loading video player assets:', error);
@@ -114,13 +117,14 @@ async function loadVideo() {
   });
 }
 
-function loadStylesheet(href) {
+function loadStylesheet(href, hash) {
   const existing = document.querySelector(`link[href="${href}"]`);
   if (existing) return Promise.resolve();
 
   return new Promise((resolve, reject) => {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
+    if (hash) Object.assign(link, { integrity: hash, crossOrigin: 'anonymous' });
     link.href = href;
     link.onload = resolve;
     link.onerror = reject;
@@ -128,12 +132,13 @@ function loadStylesheet(href) {
   });
 }
 
-function loadScript(src) {
+function loadScript(src, hash) {
   const existing = document.querySelector(`script[src="${src}"]`);
   if (existing) return Promise.resolve();
 
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
+    if (hash) Object.assign(script, { integrity: hash, crossOrigin: 'anonymous' });
     script.src = src;
     script.onload = resolve;
     script.onerror = reject;

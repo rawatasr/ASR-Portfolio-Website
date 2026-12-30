@@ -1,34 +1,45 @@
 ---
 title: "Recipes Roots"
-tagline: "A family recipe shouldn’t disappear just because nobody wrote it down."
+tagline: "From a family recipe spoken aloud to something worth passing down."
 type: "Mobile app"
-industry: "Food"
-year: 2026
+industry: "Food & Technology"
 role: "UI/UX Designer"
 tools: ["Figma"]
-order: 10
-coverAlt: "Three Recipes Roots phone screens on a dark green background"
-coverFocus: 70
-intro: "Recipes Roots is a mobile app for keeping family recipes alive. People can speak a recipe in their own language, and the app turns it into something they can save, revisit and share."
-problem: "A lot of family recipes are passed down by talking, watching and remembering. That makes them personal, but it also means details can get lost over time. The experience needed to make saving a recipe feel as natural as telling one."
-goal: "Make it easy to record a recipe without asking people to change the way they already share food knowledge."
-process: "I mapped the main app flow in Figma and designed the screens around the journey: discover recipes, record one, organise it and share it with others. The focus stayed on keeping each step clear."
+tags: ["UI/UX Design", "Mobile App", "Food & Beverage", "AI Integration", "Voice Interaction", "Recipe Management"]
+year: 2026
+order: 6
+topImage: "Three Recipes Roots phone screens on a dark green background"
+intro: "Recipes Roots is a mobile app that helps families preserve their traditional recipes. Users can speak in their own language, and AI turns their words into clear, organised recipes they can save and share."
+overview: "Family recipes are often passed down through conversations, not written instructions. Over time, small details can get lost. I wanted to explore how technology could help preserve these recipes without taking away the personal feeling behind them."
+problem: "Traditional recipes are shared through memory and conversation. Without a simple way to record them, ingredients, measurements and family cooking methods can easily be forgotten."
+goal: "Create a simple experience where anyone can speak naturally and turn their recipe into something organised, readable and easy to share."
+process: "I mapped the complete app journey in Figma and designed the screens around three important actions: recording a recipe, organising its details and sharing it with others."
 features:
-  - title: "Speak the recipe. Keep the memory."
-    text: "The recording screen puts one large action front and centre. Instead of starting with a long form, people can simply speak. The words appear on screen as they record, making the first step feel familiar — more like telling a story than filling out paperwork."
-  - title: "Turn a voice note into a recipe people can follow."
-    text: "Once recorded, the recipe is presented with a photo, category, servings and ingredients. That consistent structure makes it easier for someone else in the family to follow the instructions without having to replay the whole recording."
-  - title: "Keep recipes connected to the people behind them."
-    text: "Profiles, followers and chat give recipes a social side. A recipe can be shared and explored while still feeling connected to the person who passed it on. Food has always been social; the app keeps that part of the experience."
+  - title: "Your voice is the recipe book."
+    text: "Instead of asking users to type every ingredient, the recording screen gives them one clear action: speak. Their words appear on screen, making the experience feel natural even for someone who isn’t comfortable typing."
+  - title: "From spoken memories to organised recipes."
+    text: "Each recipe gets a consistent layout with ingredients, servings, categories and photos. This makes recipes easier to understand, follow and revisit whenever someone wants to cook them."
+  - title: "Good food is better when shared."
+    text: "Profiles, followers and chat help people share their recipes and discover the stories behind them. The experience makes every recipe feel connected to the person who created it."
 images:
-  - "Welcome, login, the home screen with recipe categories, and voice recording"
-  - "Recipe details with photo, servings and ingredients, and the Choose a category screen"
-  - "Followers and chat screens"
-  - "My Recipes screen"
+  - "Recipes Roots app icon and name on a deep teal background"
+  - "Recipes Roots app icon on the home screen of a phone"
+  - "Phone with the voice recording screen, where the spoken words appear as text"
+  - "Home screen with recipe categories"
+  - "Choose a category screen"
+  - "Recipe with its photo, servings and ingredients"
+  - "My Recipes profile"
+  - "Followers"
+  - "Chat"
+captions:
+  - "A familiar home for family recipes."
+  - "Speak naturally. Save something meaningful."
+  - "Every recipe has its own story."
+  - "From the kitchen to the community."
 style:
   fonts: ["Fjalla One", "Work Sans"]
   colors:
-    - name: "Deep Teal"
+    - name: "Deep Deep Teal"
       hex: "#033D36"
     - name: "Muted Gold"
       hex: "#E5B668"
@@ -38,6 +49,4 @@ style:
       hex: "#191919"
     - name: "White"
       hex: "#FFFFFF"
-note: "A little like a family archive — just without asking grandma to type out the whole recipe."
-behance: "https://www.behance.net/gallery/244161919/Recipes-Roots-AI-Powered-Voice-Recipe-App"
 ---

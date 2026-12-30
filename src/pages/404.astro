@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { site, url } from '../site';
 ---
-<Base title={`Page not found | ${site.name}`} breadcrumbs={[{ label: 'Page not found' }]}>
+<Base title={`Page not found | ${site.name}`} breadcrumbs={[{ label: 'Page not found' }]} hidden>
   <section class="not-found">
     <div class="container">
       <h1 class="stitle">Page not found</h1>
