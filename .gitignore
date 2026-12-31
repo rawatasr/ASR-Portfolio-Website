@@ -2,3 +2,21 @@
 Thumbs.db
 .vscode/
 .kiro/
+
+node_modules/
+dist/
+.astro/
+
+# Private planning notes, kept on this computer only
+/PLAN.md
+/CASE-STUDIES.md
+
+# Helper notes the site doesn't need, also kept on this computer only.
+# README.md and each project's index.md are still committed: GitHub and the site use them.
+/*.md
+!/README.md
+/old-site/*.md
+/src/content/project-template.md
+
+# Original icon files. The site uses the copies in src/assets/icons/.
+/assets/

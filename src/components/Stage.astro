@@ -1,0 +1,31 @@
+---
+// Every page: its content, and the contact section and footer, which lie still underneath and show
+// as the page slides up over them. Base.astro uses this, so a change to the footer shows on every page.
+import Breadcrumbs from './Breadcrumbs.astro';
+import Contact from './Contact.astro';
+interface Props { breadcrumbs?: { label: string; path?: string }[] }
+const { breadcrumbs } = Astro.props;
+---
+<main class="stage">
+  {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
+  <slot />
+</main>
+<div class="page-end"><Contact /></div>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('.stage')!;
+  const end = document.querySelector<HTMLElement>('.page-end')!;
+  // The contact section goes under the page only when the visitor gets near it.
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    end.classList.add('under');
+    observer.disconnect();
+  }, { rootMargin: '100% 0px' }).observe(end);
+  // A contact section taller than the screen stops at its top edge instead of its bottom edge.
+  new ResizeObserver(() => end.style.setProperty('--height', `${end.offsetHeight}px`)).observe(end);
+  // A link reached with the Tab key may still be covered by the page, so scroll until it shows.
+  end.addEventListener('focusin', (event) => {
+    const hidden = stage.getBoundingClientRect().bottom - (event.target as Element).getBoundingClientRect().top;
+    if (hidden > 0) scrollBy({ top: hidden + 40 });
+  });
+</script>

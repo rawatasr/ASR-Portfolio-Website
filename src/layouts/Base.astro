@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import Cursor from '../components/Cursor.astro';
+import Stage from '../components/Stage.astro';
+import { site, url } from '../site';
+import { structuredData } from '../seo';
+
+interface Props { title?: string; description?: string; breadcrumbs?: { label: string; path?: string }[]; hidden?: boolean }
+// A hidden page (the 404 page) stays out of search results.
+const { title = site.title, description = site.description, breadcrumbs, hidden } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const favicon = url('favicon.svg');
+const share = new URL(url('share.jpg'), Astro.site); // The picture in a shared link: 1200 x 630.
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {hidden ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="sitemap" href={url('sitemap.xml')} />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#0d0d0d" />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+    {/* Switches the page transitions on (see card.css). In a style file this comes too late: the browser decides first. */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <slot name="head" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={share} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}, UI/UX Designer & Creative Developer`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {!hidden && <script is:inline type="application/ld+json" set:html={structuredData(canonical, title, description, breadcrumbs)} />}
+  </head>
+  <body>
+    <slot name="loader" />
+    <Stage breadcrumbs={breadcrumbs}><slot /></Stage>
+    <Cursor />
+    <script>
+      import '../scripts/site.js';
+    </script>
+  </body>
+</html>

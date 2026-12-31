@@ -1,0 +1,68 @@
+/* Breadcrumbs, the home page portfolio row and the "page not found" page. The project cards are in card.css,
+   the work page is in work.css and the case studies are in case-study.css. */
+
+/* Breadcrumbs */
+.breadcrumbs { padding: 24px var(--section-px); }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; font-size: 15px; font-weight: 500; }
+.breadcrumbs li + li::before { content: '/'; margin: 0 12px; color: var(--text-dim); }
+.breadcrumbs a { padding: 6px 0; color: var(--text-muted); transition: color var(--ease-default); }
+.breadcrumbs a:hover { color: var(--blue); }
+
+/* Home portfolio: the section stays in place while the page scrolls and the cards move sideways.
+   site.js adds "pinned" where this applies, and sets --distance to how far the cards move. */
+.port-sec { padding-bottom: 0; } /* stage.css adds the space at the end of the page. */
+/* Only the width of these cards comes from the original site. The rest is the shared card. */
+.port-grid .port-card { display: block; }
+.port-grid .port-card:hover { transform: none; }
+.port-sec.pinned {
+  height: calc(100vh + var(--distance));
+  padding-block: 0;
+  overflow-x: clip;
+}
+.port-sec.pinned .container {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100vh;
+}
+.port-sec.pinned .port-grid { overflow: visible; will-change: translate; }
+/* On short screens the gaps and cards shrink, so the project names stay in view.
+   --around is the height of everything except the picture: heading, names and gaps. */
+.port-sec.pinned .lbl { margin-bottom: min(36px, 4vh); }
+.port-sec.pinned .port-head { margin-bottom: min(48px, 5.5vh); }
+.port-sec.pinned .port-card { max-width: calc((80vh - var(--around, 220px)) * 4 / 3); }
+.port-sec.pinned .port-card a { scroll-margin-top: 0; } /* The whole card is in view already. */
+/* With reduced motion, or in a very short window, a mouse needs the scrollbar instead. */
+@media (pointer: fine) {
+  .port-sec:not(.pinned) .port-grid {
+    /* Room for the focus outline, which a scrolling row cuts off. */
+    margin: -12px -12px 0;
+    padding: 12px 12px 24px;
+    scroll-padding-inline: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--text-dim) transparent;
+  }
+}
+.view-all { flex: none; }
+.view-all-mobile { display: none; }
+
+/* Page not found */
+.not-found { min-height: 60vh; padding: var(--section-spacing) var(--section-px); }
+.not-found p { margin: 20px 0 32px; color: var(--text-secondary); }
+
+@media (min-width: 1900px) {
+  .port-sec.pinned { --around: 290px; }
+}
+@media (max-width: 768px) {
+  .breadcrumbs { padding: 16px 20px; }
+  .breadcrumbs ol { font-size: 14px; }
+  .port-head .view-all { display: none; }
+  .view-all-mobile { display: flex; margin-top: 40px; font-size: 16px; }
+  .port-sec.pinned .port-head { margin-bottom: min(32px, 4vh); }
+  .port-sec.pinned .port-card { width: 100%; min-width: 0; max-width: max(240px, (100vh - 400px) * 4 / 3); }
+  .port-sec.pinned .view-all-mobile { margin-top: 20px; }
+  .not-found { padding: 48px 20px; }
+  .not-found .stitle { font-size: clamp(28px, 7vw, 32px); }
+}

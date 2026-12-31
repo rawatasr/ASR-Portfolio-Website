@@ -1,0 +1,24 @@
+---
+// This section stays in place while the page scrolls, and the cards move sideways until the
+// last one is in view. On phones the cards are swiped. The script is in src/scripts/site.js.
+import ProjectGrid from './ProjectGrid.astro';
+import { url } from '../site';
+const count = 5;
+---
+<section id="work" class="port-sec">
+  <div class="container">
+    <div class="port-head reveal">
+      <div>
+        <div class="lbl">// PORTFOLIO</div>
+        <h2 class="stitle">Precision in Craft,<br />Depth in Execution.</h2>
+      </div>
+      <a class="pill-dark view-all" href={url('work/')}>View All Case Studies</a>
+    </div>
+    <ProjectGrid limit={count} />
+    <div class="port-pagination" aria-hidden="true">
+      {Array.from({ length: count }, (_, i) => <div class:list={['port-dot', { active: i === 0 }]}></div>)}
+    </div>
+    <!-- On phones the button comes after the cards instead. -->
+    <a class="pill-dark view-all view-all-mobile" href={url('work/')}>View All Case Studies</a>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+---
+import Footer from './Footer.astro';
+import linkedin from '../assets/icons/linkedin.svg?url';
+import behance from '../assets/icons/behance.svg?url';
+import { site } from '../site';
+---
+<section id="contact" class="lazy-bg">
+  <div class="container contact-container">
+    <div class="contact-wrap reveal">
+      <div style="flex:1">
+        <div class="lbl">// CONTACT</div>
+        <h2 class="stitle" style="margin-top:40px">Let's Work Together</h2>
+        <p class="contact-desc">I'm currently looking for new opportunities and collaborations. If you have a project in mind or just want to say hi, my inbox is always open.</p>
+        <div class="contact-btns">
+          <a class="pill-dark" href={site.linkedin} target="_blank" rel="noopener"><img src={linkedin} alt="" />LinkedIn</a>
+          <a class="pill-dark" href={site.behance} target="_blank" rel="noopener"><img src={behance} alt="" />Behance</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <h3>Contact Info</h3>
+        <div class="ci-list">
+          <a href={`mailto:${site.email}`} class="ci-item link-item" data-copy={site.email} data-message="Email copied to clipboard">
+            <div class="ci-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg></div>
+            <div><div class="ci-lbl">EMAIL ADDRESS</div><div class="ci-val">{site.email}</div></div>
+          </a>
+          <a href={site.phoneHref} class="ci-item link-item" data-copy={site.phone} data-message="Phone number copied">
+            <div class="ci-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.69 12a19.79 19.79 0 01-3.07-8.67A2 2 0 013.6 1.28h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" /></svg></div>
+            <div><div class="ci-lbl">DIRECT LINE</div><div class="ci-val">{site.phone}</div></div>
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Chandigarh,+India" target="_blank" rel="noopener" class="ci-item link-item">
+            <div class="ci-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" /><circle cx="12" cy="10" r="3" /></svg></div>
+            <div><div class="ci-lbl">BASE</div><div class="ci-val">{site.location}</div></div>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+    <Footer />
+  </div>
+</section>

@@ -1,0 +1,29 @@
+---
+const skills = [
+  'UI/UX & Product Design', 'Website & Web App Development', 'Frontend Development',
+  'AI-Assisted Development', 'Branding & Visual Identity',
+];
+---
+<section id="about" class="intro-sec lazy-bg">
+  <div class="container">
+    <div class="reveal">
+      <div class="lbl intro-label">// WHO I AM</div>
+      <h2 class="intro-title">
+        I'm a <span class="accent">UI/UX Designer &amp; Creative Developer</span> passionate about turning complex ideas into intuitive, visually engaging, and functional digital experiences.
+      </h2>
+      <div class="intro-bottom">
+        <div></div>
+        <div class="intro-bottom-right">
+          <div class="about-desc">
+            <p>I combine design thinking, creative problem-solving, and modern web development to take projects from the first sketch to a fully functional product.</p>
+            <p>From crafting user-friendly interfaces and interactive prototypes to developing responsive websites and web applications, I enjoy working across the entire digital product journey.</p>
+            <p>I believe great design shouldn't just look good — it should work beautifully.</p>
+          </div>
+          <div class="chips">
+            {skills.map((skill) => <div class="chip">{skill}</div>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

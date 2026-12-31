@@ -1,0 +1,35 @@
+---
+// One project as a card: its cover with the pink "View" circle, its name and its category. The whole card
+// is the link. The home page, the work page and "Related works" all use it, so a change here shows on
+// every page. Its styles are in src/styles/card.css.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { category, findImage } from '../projects';
+import { url } from '../site';
+interface Props {
+  project: CollectionEntry<'projects'>;
+  heading?: 'h2' | 'h3';
+  eager?: boolean; // Load the cover at once, because the card is in view when the page opens.
+  class?: string;
+  [attribute: string]: unknown;
+}
+const { project: { id, data }, heading: Name = 'h3', eager = false, class: extra, ...attributes } = Astro.props;
+const cover = findImage(id, 'cover');
+// While the cover is missing, `npm run dev` shows what to save. The site can't be published without it.
+if (!cover && import.meta.env.PROD) throw new Error(`${data.title} has no cover. Save it as src/content/projects/${id}/cover.png (1600 x 1200).`);
+const widths = [480, 800, 1200].filter((width) => cover && width < cover.width);
+---
+<li class:list={['project', extra]} {...attributes}>
+  <div class="project-cover" style={`--cover:cover-${id}`}>
+    {cover
+      ? <Image src={cover} alt="" widths={[...widths, cover.width]} sizes="(max-width: 560px) 94vw, 50vw" loading={eager ? 'eager' : 'lazy'} />
+      : <p class="cover-missing"><strong>Cover</strong>1600 × 1200 px<br />Save as cover.png</p>}
+    <span class="project-view" aria-hidden="true">View</span>
+  </div>
+  <Name class="project-name port-name"><a href={url(`work/${id}/`)}>{data.title}</a></Name>
+  <p class="port-sub">Category: {category[data.type]}</p>
+  {/* Inside the card, because the lists count what stands between their cards. */}
+  <script>
+    import '../scripts/card.js';
+  </script>
+</li>

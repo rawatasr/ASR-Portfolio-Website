@@ -1,0 +1,32 @@
+---
+// The opening of a case study: a large centered title, one line about the project, who and what made it, then the
+// top image. It is a file of its own (top.png), because the cover is only for the cards. For a logo it is square.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import CaseImage from './CaseImage.astro';
+import memoji from '../assets/memoji.webp';
+import { site, url } from '../site';
+interface Props { project: CollectionEntry<'projects'> }
+const { id, data } = Astro.props.project;
+// The title is as large as fits: on one line, and on phones as large as its longest word allows.
+const word = Math.max(...data.title.split(' ').map((part) => part.length));
+const short: Record<string, string> = { Photoshop: 'Ps', 'Adobe Illustrator': 'Ai' };
+const logo = data.type === 'Logo';
+---
+<header class="case-head wrap">
+  <h1 class="case-title" style={`--letters:${data.title.length};--word:${word}`}>{data.title}</h1>
+  <p class="case-tagline">{data.tagline}</p>
+  <ul class="case-credits">
+    <li><span class="badge"><Image src={memoji} alt="" width={96} height={96} loading="eager" /></span><a href={url()}>{site.name}</a></li>
+    {data.tools.map((tool) => (
+      <li>
+        <span class="badge" aria-hidden="true">
+          {tool === 'Figma' ? <svg viewBox="0 0 38 57"><path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" /><path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" /><path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" /><path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" /><path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" /></svg> : short[tool] ?? tool[0]}
+        </span>{tool}
+      </li>
+    ))}
+  </ul>
+</header>
+<div class:list={['case-top wrap', { logo }]} style={`--cover:cover-${id}`}>
+  <CaseImage project={id} name="top" alt={data.topImage} width={1240} height={logo ? 1240 : 700} eager />
+</div>

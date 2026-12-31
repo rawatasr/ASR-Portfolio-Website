@@ -1,0 +1,52 @@
+/* Tailwind without its reset, so the original design renders exactly as before. */
+@layer theme, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source('../');
+@import './site.css';
+@import './stage.css';
+@import './card.css';
+@import './portfolio.css';
+@import './loader.css';
+@import './cursor.css';
+
+/* The site's colors and fonts as Tailwind names, for example text-blue or font-heading. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--bg-card);
+  --color-blue: var(--blue);
+  --color-purple: var(--purple);
+  --color-pink: var(--pink);
+  --font-heading: var(--ff-heading);
+  --font-body: var(--ff-body);
+}
+
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* The hero job title is longer than the original one. It stays on two lines, and on phones it is as
+   large as fits between the Instagram icon and the memoji. */
+.hero-role { max-width: none; white-space: nowrap; }
+@media (max-width: 767px) {
+  .hero-role { left: auto; right: 82px; font-size: min(32px, (100vw - 182px) / 8.8); }
+}
+
+/* "See my work" stands above the LinkedIn and Behance buttons, without changing their width or place.
+   On larger screens the YouTube icon moves up to make room. */
+.hero-social .hero-work {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  padding-inline: 20px;
+  border-color: transparent;
+  background: var(--pink);
+  color: #fff;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.hero-social .hero-work:hover { background: color-mix(in srgb, var(--pink) 88%, #000); }
+@media (min-width: 768px) { .fi-yt { margin-bottom: 52px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html, .port-grid { scroll-behavior: auto; }
+  .fi, .marquee-row .marquee-track { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

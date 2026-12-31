@@ -1,0 +1,33 @@
+---
+// Opening animation of the home page: a counter runs to 100, then the hero name is decoded.
+// It plays when the site is opened or refreshed at the top. It is skipped when the visitor comes
+// back from another page of the site, follows a link to a section, or prefers reduced motion.
+---
+<div class="loader" id="loader" role="status" aria-label="Loading" hidden>
+  <div aria-hidden="true">
+    <div class="loader-count"><span></span><span></span><span></span></div>
+    <div class="loader-word"></div>
+  </div>
+</div>
+<script is:inline>
+  // Runs before the page is drawn, so the page never shows up before the loader.
+  {
+    const loader = document.getElementById('loader');
+    const visit = performance.getEntriesByType('navigation')[0]?.type;
+    const cameBack = document.referrer.startsWith(location.origin + location.pathname);
+    // A refresh further down the page keeps its place and skips the loader.
+    let place = 0;
+    try { place = Number(sessionStorage.getItem('home-place')); } catch {}
+    addEventListener('pagehide', () => { try { sessionStorage.setItem('home-place', scrollY); } catch {} });
+
+    const opened = visit === 'reload' ? !place : visit === 'navigate' && !cameBack;
+    if (opened && !location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      loader.hidden = false;
+      // If the animation script never arrives, show the page anyway.
+      setTimeout(() => loader.classList.contains('started') || loader.remove(), 5000);
+    }
+  }
+</script>
+<script>
+  import '../scripts/loader.js';
+</script>

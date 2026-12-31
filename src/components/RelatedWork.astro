@@ -1,0 +1,47 @@
+---
+// Other projects at the end of a case study, the same type first. The arrows move one card at a time,
+// and on phones the row is swiped.
+import ProjectCard from './ProjectCard.astro';
+import { getProjects } from '../projects';
+import { url } from '../site';
+interface Props { current: string; type: string }
+const { current, type } = Astro.props;
+const others = (await getProjects()).filter(({ id }) => id !== current);
+const related = [...others.filter(({ data }) => data.type === type), ...others.filter(({ data }) => data.type !== type)].slice(0, 6);
+---
+<section class="related" aria-labelledby="related">
+  <div class="related-head wrap">
+    <div>
+      <p class="lbl">// PORTFOLIO</p>
+      <h2 id="related" class="stitle">Related Works</h2>
+    </div>
+    <div class="related-nav">
+      <a class="pill-dark view-all" href={url('work/')}>View All Case Studies</a>
+      <button type="button" class="pill-dark" data-step="-1" aria-label="Previous works" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg></button>
+      <button type="button" class="pill-dark" data-step="1" aria-label="Next works"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
+    </div>
+  </div>
+  <ul class="related-list">
+    {related.map((project) => <ProjectCard project={project} class="related-card" />)}
+  </ul>
+  <!-- On phones the button comes after the cards instead, as on the home page. -->
+  <a class="pill-dark view-all view-all-mobile wrap" href={url('work/')}>View All Case Studies</a>
+</section>
+
+<script>
+  const list = document.querySelector<HTMLElement>('.related-list')!;
+  const arrows = [...document.querySelectorAll<HTMLElement>('.related [data-step]')];
+  const update = () => {
+    const end = list.scrollWidth - list.clientWidth;
+    arrows[0].ariaDisabled = String(list.scrollLeft < 8);
+    arrows[1].ariaDisabled = String(list.scrollLeft > end - 8);
+  };
+  for (const arrow of arrows) {
+    arrow.addEventListener('click', () => {
+      const [first, second] = [...list.children].map((card) => card.getBoundingClientRect().left);
+      list.scrollBy({ left: Number(arrow.dataset.step) * (second - first) });
+    });
+  }
+  list.addEventListener('scroll', update, { passive: true });
+  new ResizeObserver(update).observe(list);
+</script>

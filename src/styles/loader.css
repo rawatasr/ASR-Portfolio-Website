@@ -1,0 +1,32 @@
+/* ── OPENING ANIMATION OF THE HOME PAGE ──
+   Everything here is removed when the animation ends. See src/scripts/loader.js. */
+
+/* A dark screen with a counter and the kinds of work. It stays empty until the script starts. */
+.loader { position: fixed; inset: 0; z-index: 1000; overflow: hidden; background: var(--bg); color: #fff; }
+.loader > div { position: absolute; inset: 0; visibility: hidden; }
+.loader.started > div { visibility: visible; }
+/* The heading font arrives behind the loader. Until it leaves, the text that would jump is hidden. */
+.loader:not([hidden], .leaving) ~ main :is(.hero-bg-name, .hero-role, .marquee-section) { visibility: hidden; }
+.loader-count,
+.loader-word {
+  position: absolute;
+  /* Oswald's letters stand 0.952em below the top of a line that is 1em high. */
+  top: calc(var(--base) - 0.952em);
+  font-family: var(--ff-heading);
+  line-height: 1;
+  white-space: nowrap;
+}
+.loader-count { left: 44px; display: flex; font-size: clamp(120px, 13vw, 260px); font-weight: 700; }
+.loader-count span { width: 0.53em; text-align: center; }
+.loader-count.glitch { translate: 6px 0; text-shadow: 0.035em 0 var(--pink), -0.035em 0 var(--blue); }
+/* Its width changes all the time. Moving it back by its own width keeps the layout still. */
+.loader-word { left: calc(100% - 48px); translate: -100% 0; font-size: clamp(56px, 8.5vw, 170px); font-weight: 400; letter-spacing: -0.015em; }
+
+@media (max-width: 767px) {
+  .loader-count { left: 24px; }
+  .loader-word { left: 24px; top: calc(var(--base) + 24px); translate: none; }
+}
+
+/* The hero name, copied letter by letter exactly over the real one. */
+.name-copy { position: absolute; z-index: 2; overflow: hidden; color: #111; text-transform: uppercase; pointer-events: none; }
+.name-copy span { position: absolute; white-space: pre; }

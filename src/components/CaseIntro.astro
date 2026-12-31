@@ -1,0 +1,25 @@
+---
+// The intro of a case study: what the project is in large text, then more about it, the tags and the facts.
+import type { CollectionEntry } from 'astro:content';
+import { category } from '../projects';
+interface Props { data: CollectionEntry<'projects'>['data'] }
+const { data } = Astro.props;
+const facts = {
+  Role: data.role,
+  Category: data.category ?? category[data.type],
+  Industry: data.industry,
+};
+---
+<section class="case-intro wrap">
+  <h2 class="lbl reveal">// INTRO</h2>
+  <p class="case-lead reveal">{data.intro}</p>
+  <div class="case-about reveal">
+    <div>
+      {data.overview.split('\n\n').map((text) => <p class="case-text">{text}</p>)}
+      <ul class="case-tags" aria-label="Topics">{data.tags.map((tag) => <li>{tag}</li>)}</ul>
+    </div>
+    <dl class="case-facts">
+      {Object.entries(facts).map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>
+  </div>
+</section>

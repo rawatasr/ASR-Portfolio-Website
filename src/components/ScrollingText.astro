@@ -1,0 +1,24 @@
+---
+// The last word is pink, not blue, because the first word follows it when the row repeats.
+const words = [
+  ['UI/UX DESIGN', 'blue'], ['WEB DEVELOPMENT', 'pink'], ['WEB APPS', 'purple'],
+  ['BRANDING', 'blue'], ['CREATIVE CODING', 'pink'], ['DIGITAL EXPERIENCES', 'purple'],
+  ['SOCIAL MEDIA POST', 'pink'],
+];
+const second = [...words.slice(4), ...words.slice(0, 4)];
+// Each row holds its words twice so the loop has no gap. These words are longer than the original
+// ones, so the loop takes 52 seconds instead of 35 to move at the original speed.
+const rows = [['rtl', [...words, ...words]], ['ltr', [...second, ...second]]] as const;
+---
+<div class="marquee-section">
+  <ul class="sr-only">{words.map(([word]) => <li>{word}</li>)}</ul>
+  {rows.map(([direction, items]) => (
+    <div class={`marquee-row ${direction}`} aria-hidden="true">
+      <div class="marquee-track" style="animation-duration:52s">
+        {items.map(([word, color]) => (
+          <div class="mi"><span class="ml">Works</span><span class={`mt ${color}`}>{word}</span></div>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>

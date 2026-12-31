@@ -1,0 +1,10 @@
+---
+// The latest projects in one row, for the home page. The work page has its own list (WorkList.astro).
+import ProjectCard from './ProjectCard.astro';
+import { getProjects } from '../projects';
+interface Props { limit: number }
+const projects = (await getProjects()).slice(0, Astro.props.limit);
+---
+<ul class="port-grid reveal">
+  {projects.map((project) => <ProjectCard project={project} class="port-card" />)}
+</ul>

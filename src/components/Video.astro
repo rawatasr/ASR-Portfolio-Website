@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import thumbnail from '../assets/video-thumbnail.webp';
+import play from '../assets/icons/play.svg?url';
+---
+<section class="video-sec reveal" aria-label="Video">
+  <svg style="display:none">
+    <symbol id="plyr-settings" viewBox="0 0 18 18">
+      <path d="M15.5 9.8c0-.4 0-.7.1-1.1l1.4-1-1.4-2.4-1.6.6c-.6-.4-1.2-.7-1.8-1l-.3-1.7h-2.8l-.3 1.7c-.7.2-1.3.6-1.8 1l-1.6-.6-1.4 2.4 1.4 1c0 .4.1.7.1 1.1s0 .7-.1 1.1l-1.4 1 1.4 2.4 1.6-.6c.6.4 1.2.7 1.8 1l.3 1.7h2.8l.3-1.7c.7-.2 1.3-.6 1.8-1l1.6.6 1.4-2.4-1.4-1c0-.4-.1-.7-.1-1.1zm-6.5 2.2c-1.2 0-2.2-1-2.2-2.2s1-2.2 2.2-2.2 2.2 1 2.2 2.2-1 2.2-2.2 2.2z" />
+    </symbol>
+  </svg>
+  <div class="video-container" id="videoContainer">
+    <div class="video-thumbnail" id="videoThumbnail">
+      <Image src={thumbnail} alt="" class="thumbnail-image" />
+      <button type="button" class="play-button-overlay" id="playButton" aria-label="Play video">
+        <img src={play} alt="" class="play-icon" />
+      </button>
+    </div>
+    <div class="plyr__video-embed" id="player" style="display:none">
+      <iframe
+        data-src="https://player.vimeo.com/video/1192497436?loop=1&autoplay=1&muted=0"
+        title="Arvind Rawat portfolio video"
+        allowfullscreen
+        allow="autoplay; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/video.js';
+</script>
