@@ -15,7 +15,7 @@ const facts = {
   <p class="case-lead reveal">{data.intro}</p>
   <div class="case-about reveal">
     <div>
-      <p class="case-text">{data.overview}</p>
+      {data.overview.split('\n\n').map((text) => <p class="case-text">{text}</p>)}
       <ul class="case-tags" aria-label="Topics">{data.tags.map((tag) => <li>{tag}</li>)}</ul>
     </div>
     <dl class="case-facts">

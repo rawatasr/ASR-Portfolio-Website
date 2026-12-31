@@ -1,11 +1,11 @@
 ---
 // The project context: the first feature, beside three cards with the problem, the goal and the process.
-import type { CollectionEntry } from 'astro:content';
 // Without "?url" an icon becomes a real <svg> in the page, not an image.
 import GoalIcon from '../assets/icons/goal.svg';
 import ProblemIcon from '../assets/icons/problem.svg';
 import ProcessIcon from '../assets/icons/process.svg';
-interface Props { data: CollectionEntry<'projects'>['data'] }
+import type { ProductData } from '../projects';
+interface Props { data: ProductData }
 const { data } = Astro.props;
 const [feature] = data.features;
 const cards = [

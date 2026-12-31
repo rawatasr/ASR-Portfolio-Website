@@ -10,7 +10,7 @@ interface Props { project: CollectionEntry<'projects'> }
 const { id, data } = Astro.props.project;
 // The title is as large as fits: on one line, and on phones as large as its longest word allows.
 const word = Math.max(...data.title.split(' ').map((part) => part.length));
-const short: Record<string, string> = { Photoshop: 'Ps', Illustrator: 'Ai' };
+const short: Record<string, string> = { Photoshop: 'Ps', 'Adobe Illustrator': 'Ai' };
 const logo = data.type === 'Logo';
 ---
 <header class="case-head wrap">

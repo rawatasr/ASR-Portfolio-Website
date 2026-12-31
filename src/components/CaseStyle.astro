@@ -1,16 +1,15 @@
 ---
 // The visual style: the name of each font in its own letters, then the colors.
-import type { CollectionEntry } from 'astro:content';
 import { projectFonts } from '../fonts';
-import { isDark } from '../projects';
-interface Props { data: CollectionEntry<'projects'>['data'] }
+import { isDark, type ProductData } from '../projects';
+interface Props { data: ProductData }
 const { data } = Astro.props;
 const { colors } = data.style;
 ---
 <section class="case-style wrap">
   <div class="reveal">
     <p class="lbl">// VISUAL STYLE</p>
-    <h2>Typography &amp; Color</h2>
+    <h2>Typography &amp; Colour</h2>
   </div>
   <ul class="case-fonts reveal" aria-label="Fonts">
     {projectFonts(data).map(({ name, use, family }) => (
@@ -20,7 +19,7 @@ const { colors } = data.style;
       </li>
     ))}
   </ul>
-  <ul class="case-colors reveal" style={`--count:${colors.length}`} aria-label="Colors">
+  <ul class="case-colors reveal" style={`--count:${colors.length}`} aria-label="Colours">
     {colors.map(({ name, hex }) => <li class={isDark(hex) ? 'dark' : undefined} style={`background:${hex}`}><span>{hex}</span><strong>{name}</strong></li>)}
   </ul>
 </section>

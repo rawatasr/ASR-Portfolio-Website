@@ -1,7 +1,7 @@
 ---
 // The design decision: the second feature. The pictures that show it come right after this.
-import type { CollectionEntry } from 'astro:content';
-interface Props { data: CollectionEntry<'projects'>['data'] }
+import type { ProductData } from '../projects';
+interface Props { data: ProductData }
 const [, feature] = Astro.props.data.features;
 ---
 <section class="case-decision wrap reveal">

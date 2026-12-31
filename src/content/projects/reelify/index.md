@@ -8,7 +8,7 @@ tools: ["Figma"]
 tags: ["UI/UX Design", "Mobile App", "Entertainment", "Video Editing", "Social Media", "Content Creation"]
 year: 2026
 order: 1
-topImage: "Two phones showing the Reelify logo and the video export screen"
+topImage: "Phone with the Reelify logo on bright green, in front of a crowd filming a show"
 intro: "Reelify is a mobile app concept for creating short videos. Creators choose a template, add photos, select music, preview the result and export their reel."
 overview: "Creating a short video shouldn’t require learning complicated editing tools. I focused on making the process feel approachable, with a clear path from choosing a template to exporting a finished reel."
 problem: "Traditional video editing can feel overwhelming, especially for people who simply want to create something quickly for social media."
@@ -22,15 +22,15 @@ features:
   - title: "One step at a time."
     text: "Choosing a template, selecting photos, previewing and exporting are separated into clear stages. A progress screen makes the creation process easier to follow."
 images:
-  - "Reelify app icon and name on a green and yellow background"
+  - "Reelify app icon and name on a store card, on a green and yellow background"
   - "Reelify app icon in the dock of a phone"
   - "Phone with the Reelify home screen, where templates are grouped by mood"
   - "Splash screen with the Reelify logo"
   - "Onboarding screen: Create like a Pro"
   - "Attitude templates, each with its number of clips and length"
   - "Template details with the number of clips, the length and a Create Video button"
-  - "Select photos screen"
-  - "Preview of the finished video"
+  - "Video being processed, at 76%"
+  - "Choosing music for the video"
 captions:
   - "Pick a mood and find your template."
   - "A colourful starting point for creativity."
@@ -43,7 +43,7 @@ style:
       hex: "#82F94C"
     - name: "Lime Yellow"
       hex: "#DEF84A"
-    - name: "Dark Gray"
+    - name: "Dark Grey"
       hex: "#191919"
     - name: "Black"
       hex: "#090909"

@@ -51,6 +51,7 @@
 .case-lead { max-width: calc(1040 * var(--u)); margin-top: calc(30 * var(--u)); font-size: calc(48 * var(--u)); line-height: 1.25; text-wrap: pretty; }
 .case-about { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-top: calc(81 * var(--u)); }
 .case-about .case-text { max-width: calc(500 * var(--t)); }
+.case-about .case-text + .case-text { margin-top: 1em; }
 .case-tags { display: flex; flex-wrap: wrap; gap: calc(12 * var(--t)); max-width: calc(530 * var(--t)); margin-top: calc(60 * var(--u)); }
 .case-tags li {
   padding-inline: calc(24 * var(--t));
@@ -171,7 +172,7 @@
   .related-card { flex-basis: min(80%, 420px); }
 }
 @media (max-width: 768px) {
-  .case-title { font-size: min(clamp(56px, 18vw, 96px), 100cqw / (var(--word) * 0.52)); line-height: 1.1; }
+  .case-title { font-size: min(clamp(56px, 18vw, 96px), 100cqw / (var(--word) * 0.54)); line-height: 1.1; }
   .case-tagline { margin-top: 12px; }
   .case-credits { gap: 12px 20px; margin-top: 20px; }
   .case-credits li { gap: 10px; font-size: 16px; }

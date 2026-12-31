@@ -6,7 +6,7 @@ category: "Web & Mobile App"
 industry: "Finance"
 role: "UI/UX Designer"
 tools: ["Figma", "Photoshop", "Illustrator"]
-tags: ["UI/UX Design", "Web App", "Mobile App", "FinTech", "AI Integration", "Data Visualization"]
+tags: ["UI/UX Design", "Web App", "Mobile App", "FinTech", "AI Integration", "Data Visualisation"]
 year: 2026
 order: 4
 topImage: "Expense.AI spending dashboard on a tablet"
@@ -24,10 +24,10 @@ features:
     text: "On mobile, the transaction table becomes a stack of cards and charts are arranged in a single column. The layout adapts to smaller screens without losing the important details."
 images:
   - "Tablet with the Expense.AI dashboard"
-  - "Adding an expense by chat, with a question to confirm it"
-  - "Dashboard with the AI assistant open beside it"
-  - "Transactions page"
-  - "Dashboard on a phone, with the charts in one column"
+  - "Laptop on a desk with the Transactions page: monthly totals above a table of transactions"
+  - "Laptop with the Expense.AI dashboard on a light background"
+  - "Laptop on dark rocks with the AI assistant open beside the dashboard"
+  - "Dashboard on a phone, with the totals and the chart in one column"
 captions:
   - "Your financial picture at a glance."
   - "Ask questions while exploring your numbers."
@@ -44,7 +44,7 @@ style:
       hex: "#F49973"
     - name: "Black"
       hex: "#1C1C1C"
-    - name: "Light Gray"
+    - name: "Light Grey"
       hex: "#F8F8F8"
     - name: "White"
       hex: "#FFFFFF"

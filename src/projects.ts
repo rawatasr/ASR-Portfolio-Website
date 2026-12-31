@@ -1,6 +1,9 @@
 // Helpers shared by the home portfolio, the work page and the case studies.
 import type { ImageMetadata } from 'astro';
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+/** The text of an app or a website. A logo has no problem, goal, process, features or style. */
+export type ProductData = Exclude<CollectionEntry<'projects'>['data'], { type: 'Logo' }>;
 
 /** All projects, newest first. Drafts are only in the preview (`npm run dev`), not on the published site. */
 export const getProjects = async () =>

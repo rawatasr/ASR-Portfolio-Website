@@ -1,5 +1,6 @@
 // The fonts of a case study: each project font is shown in its own letters, and the tags are in Inter.
 import type { CollectionEntry } from 'astro:content';
+import type { ProductData } from './projects';
 type Project = CollectionEntry<'projects'>['data'];
 
 // These four aren't on Google Fonts, so the closest free font stands in for them. Helvetica is on most computers.
@@ -11,7 +12,7 @@ const standIns: Record<string, string> = {
 };
 
 /** The fonts to show. "Inter for body text" has the name "Inter" and the use "body text". */
-export const projectFonts = ({ style }: Project) =>
+export const projectFonts = ({ style }: ProductData) =>
   style.fonts.map((font) => {
     const [name, use] = font.split(' for ');
     return { name, use, family: standIns[name] ?? name };
